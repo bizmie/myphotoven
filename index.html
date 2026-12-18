@@ -472,6 +472,52 @@
                     <canvas id="frame-canvas" class="max-w-full max-h-[430px] rounded-xl shadow-md"></canvas>
                 </div>
 
+                <!-- Pilihan 8 Filter Warna Ala VSCO (+ Asal) -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-slate-700">Filter Warna Ala VSCO</label>
+                        <span id="active-filter-label" class="text-[11px] font-semibold text-indigo-600">Asal</span>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto pb-1.5">
+                        <button type="button" data-filter="original" onclick="selectPhotoFilter('original')" class="option-pill active-pill flex-shrink-0 bg-white py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-slate-100 to-slate-300 border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-700">0</span>
+                            <span>Asal</span>
+                        </button>
+                        <button type="button" data-filter="a4" onclick="selectPhotoFilter('a4')" class="option-pill flex-shrink-0 bg-white py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-200 to-orange-400 border border-amber-300 flex items-center justify-center text-[10px] font-bold text-amber-950">A4</span>
+                            <span>Analog</span>
+                        </button>
+                        <button type="button" data-filter="c1" onclick="selectPhotoFilter('c1')" class="option-pill flex-shrink-0 bg-white py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-300 to-emerald-400 border border-sky-300 flex items-center justify-center text-[10px] font-bold text-slate-900">C1</span>
+                            <span>Vibrant</span>
+                        </button>
+                        <button type="button" data-filter="hb1" onclick="selectPhotoFilter('hb1')" class="option-pill flex-shrink-0 bg-white py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-slate-500 to-cyan-700 border border-slate-500 flex items-center justify-center text-[10px] font-bold text-white">HB1</span>
+                            <span>Cool</span>
+                        </button>
+                        <button type="button" data-filter="m5" onclick="selectPhotoFilter('m5')" class="option-pill flex-shrink-0 bg-white py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-stone-300 to-amber-700/70 border border-stone-400 flex items-center justify-center text-[10px] font-bold text-stone-900">M5</span>
+                            <span>Vintage</span>
+                        </button>
+                        <button type="button" data-filter="f2" onclick="selectPhotoFilter('f2')" class="option-pill flex-shrink-0 bg-white py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-100 to-teal-200 border border-teal-200 flex items-center justify-center text-[10px] font-bold text-slate-800">F2</span>
+                            <span>Mellow</span>
+                        </button>
+                        <button type="button" data-filter="g3" onclick="selectPhotoFilter('g3')" class="option-pill flex-shrink-0 bg-white py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-200 to-amber-200 border border-rose-300 flex items-center justify-center text-[10px] font-bold text-rose-950">G3</span>
+                            <span>Portrait</span>
+                        </button>
+                        <button type="button" data-filter="b5" onclick="selectPhotoFilter('b5')" class="option-pill flex-shrink-0 bg-white py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-zinc-200 to-zinc-900 border border-zinc-600 flex items-center justify-center text-[10px] font-bold text-white">B5</span>
+                            <span>B&amp;W</span>
+                        </button>
+                        <button type="button" data-filter="kp1" onclick="selectPhotoFilter('kp1')" class="option-pill flex-shrink-0 bg-white py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-yellow-200 to-amber-500 border border-yellow-400 flex items-center justify-center text-[10px] font-bold text-amber-950">KP1</span>
+                            <span>Kodak</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Pilihan 6 Gaya Bingkai -->
                 <div class="space-y-2">
                     <label class="block text-xs font-bold text-slate-700">Gaya Bingkai</label>
@@ -851,7 +897,7 @@
     <footer class="mt-8 border-t border-slate-200/80 bg-white/85 backdrop-blur-sm py-4 px-4 text-center text-xs font-medium text-slate-600">
         <div class="w-full max-w-screen-2xl mx-auto flex flex-wrap items-center justify-center gap-2">
             <span>Dibina dengan gaya <span class="bg-indigo-50 text-indigo-700 font-semibold px-2 py-0.5 rounded-full border border-indigo-200">Modern Material Design</span> • Storan Awan Masa Nyata</span>
-            <span id="app-version-badge" class="bg-slate-900 text-white px-2.5 py-0.5 rounded-full font-pixel-title text-[10px]">v2.4</span>
+            <span id="app-version-badge" class="bg-slate-900 text-white px-2.5 py-0.5 rounded-full font-pixel-title text-[10px]">v2.6</span>
         </div>
     </footer>
 
@@ -882,7 +928,7 @@
         // ==========================================
         // DATA & KEADAAN (STATE) APLIKASI
         // ==========================================
-        const APP_VERSION = 'v2.4';
+        const APP_VERSION = 'v2.6';
         const DEFAULT_APP_TITLE = "Bingkai Majlis";
         const DEFAULT_EVENT_NAME = "Walimatulurus Ali & Siti";
         const DEFAULT_BGM_URL = "https://cdn.pixabay.com/download/audio/2021/11/23/audio_64b2dd1bce.mp3";
@@ -921,6 +967,19 @@
             blush: { bg: '#FDF2F4', text: '#3F1D2B', sub: '#8C5B6E', border: '#F5D5DC', accent: '#E11D48' }
         };
 
+        // 8 Filter Warna Ala VSCO (+ Asal)
+        const PHOTO_FILTERS = {
+            original: { label: 'Asal', css: 'none', tint: null },
+            a4:       { label: 'A4 Analog', css: 'contrast(1.06) saturate(0.92) sepia(0.20) brightness(1.03)', tint: 'rgba(245, 158, 11, 0.08)' },
+            c1:       { label: 'C1 Vibrant', css: 'contrast(1.12) saturate(1.28) brightness(1.04)', tint: 'rgba(14, 165, 233, 0.05)' },
+            hb1:      { label: 'HB1 Cool', css: 'contrast(1.14) saturate(0.82) brightness(0.98) hue-rotate(-6deg)', tint: 'rgba(30, 58, 138, 0.11)' },
+            m5:       { label: 'M5 Vintage', css: 'contrast(0.92) saturate(0.80) sepia(0.30) brightness(1.06)', tint: 'rgba(180, 130, 80, 0.10)' },
+            f2:       { label: 'F2 Mellow', css: 'contrast(0.95) saturate(0.88) brightness(1.06) sepia(0.12)', tint: 'rgba(20, 184, 166, 0.07)' },
+            g3:       { label: 'G3 Portrait', css: 'contrast(1.05) saturate(1.14) brightness(1.04) sepia(0.10)', tint: 'rgba(244, 114, 182, 0.08)' },
+            b5:       { label: 'B5 B&W', css: 'grayscale(1) contrast(1.22) brightness(0.98)', tint: null },
+            kp1:      { label: 'KP1 Kodak', css: 'contrast(1.08) saturate(1.12) sepia(0.22) brightness(1.02)', tint: 'rgba(234, 179, 8, 0.09)' }
+        };
+
         let state = {
             mode: 'guest',
             appTitle: DEFAULT_APP_TITLE,
@@ -931,6 +990,7 @@
             rawImageObj: null,
             selectedFrameStyle: 'polaroid',
             selectedFrameTheme: 'putih',
+            selectedPhotoFilter: 'original',
             cameraFacing: 'environment',
             liveStream: null,
             currentSlide: 0,
@@ -964,6 +1024,7 @@
         window.captureLivePhoto = captureLivePhoto;
         window.selectFrameStyle = selectFrameStyle;
         window.selectFrameTheme = selectFrameTheme;
+        window.selectPhotoFilter = selectPhotoFilter;
         window.renderFramedCanvas = renderFramedCanvas;
         window.nextSlide = nextSlide;
         window.prevSlide = prevSlide;
@@ -1532,6 +1593,17 @@
             renderFramedCanvas();
         }
 
+        function selectPhotoFilter(filterId) {
+            const safeFilter = PHOTO_FILTERS[filterId] ? filterId : 'original';
+            state.selectedPhotoFilter = safeFilter;
+            document.querySelectorAll('[data-filter]').forEach(btn => {
+                btn.classList.toggle('active-pill', btn.dataset.filter === safeFilter);
+            });
+            const labelEl = document.getElementById('active-filter-label');
+            if (labelEl) labelEl.innerText = PHOTO_FILTERS[safeFilter].label;
+            renderFramedCanvas();
+        }
+
         function drawCoverImage(ctx, img, x, y, w, h) {
             const imgRatio = img.width / img.height;
             const boxRatio = w / h;
@@ -1544,7 +1616,20 @@
                 sh = img.width / boxRatio;
                 sy = (img.height - sh) / 2;
             }
+
+            const activeFilter = PHOTO_FILTERS[state.selectedPhotoFilter] || PHOTO_FILTERS.original;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x, y, w, h);
+            ctx.clip();
+            ctx.filter = activeFilter.css || 'none';
             ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+            ctx.filter = 'none';
+            if (activeFilter.tint) {
+                ctx.fillStyle = activeFilter.tint;
+                ctx.fillRect(x, y, w, h);
+            }
+            ctx.restore();
         }
 
         function drawClippedText(ctx, text, x, y, maxWidth) {
@@ -1809,6 +1894,7 @@
         function cancelPreview() {
             state.tempImage = null;
             state.rawImageObj = null;
+            selectPhotoFilter('original');
             document.getElementById('preview-modal').classList.add('hidden');
             document.getElementById('camera-input').value = '';
             document.getElementById('gallery-input').value = '';
