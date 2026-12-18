@@ -597,7 +597,7 @@
     <audio id="bgm-audio" preload="none" crossorigin="anonymous"></audio>
 
     <!-- Modal Pengesahan Amaran (Padam Gambar / Tetapan) -->
-    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[120] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="editorial-card max-w-sm w-full p-6 space-y-4">
             <div class="flex items-center gap-3 border-b theme-border pb-3">
                 <span class="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-lg">⚠️</span>
@@ -659,6 +659,37 @@
             <button onclick="verifyAdminLogin()" class="ed-btn ed-btn-primary w-full py-2.5 text-xs">
                 Masuk ke Admin
             </button>
+        </div>
+    </div>
+
+    <!-- Modal Pratonton Penuh Gambar (Admin Lightbox) -->
+    <div id="admin-lightbox-modal" class="hidden fixed inset-0 z-[90] bg-black/90 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6">
+        <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-3 bg-black/55 border border-white/15 rounded-2xl px-4 py-3 text-white">
+            <div class="min-w-0">
+                <p id="lightbox-author" class="font-editorial text-xl font-semibold truncate">Tetamu Majlis</p>
+                <p id="lightbox-meta" class="text-[11px] text-white/70 truncate">00:00 • 0 × 0 px</p>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button type="button" onclick="prevLightboxPhoto()" class="ed-btn bg-white/10 hover:bg-white/20 text-white border-white/15 px-3 py-2 text-xs" title="Gambar Sebelum">◀</button>
+                <button type="button" onclick="nextLightboxPhoto()" class="ed-btn bg-white/10 hover:bg-white/20 text-white border-white/15 px-3 py-2 text-xs" title="Gambar Seterusnya">▶</button>
+                <button type="button" id="lightbox-download-btn" class="ed-btn bg-white/15 hover:bg-white/25 text-white border-white/20 px-3 py-2 text-xs flex items-center gap-1.5" title="Muat Turun Gambar">
+                    <span>⬇️</span>
+                    <span class="hidden sm:inline">Muat Turun</span>
+                </button>
+                <button type="button" id="lightbox-delete-btn" class="ed-btn bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 text-xs flex items-center gap-1.5" title="Padam Gambar">
+                    <span>🗑️</span>
+                    <span class="hidden sm:inline">Padam</span>
+                </button>
+                <button type="button" onclick="closeAdminLightbox()" class="ed-btn bg-white/10 hover:bg-white/20 text-white border-white/15 px-3 py-2 text-xs" title="Tutup">✕</button>
+            </div>
+        </div>
+
+        <div class="flex-1 w-full max-w-5xl mx-auto flex items-center justify-center py-4 min-h-0">
+            <img id="lightbox-img" src="" alt="Pratonton Penuh Gambar" class="max-w-full max-h-[76vh] w-auto h-auto object-contain rounded-2xl shadow-2xl border border-white/15">
+        </div>
+
+        <div class="w-full max-w-3xl mx-auto text-center">
+            <p id="lightbox-caption" class="text-xs sm:text-sm text-white/85 bg-black/50 border border-white/10 rounded-full px-4 py-2 inline-block max-w-full truncate"></p>
         </div>
     </div>
 
@@ -1436,7 +1467,7 @@
     <footer class="mt-8 border-t theme-border py-4 px-4 text-center text-xs font-medium theme-text-secondary" style="background: var(--header-bg);">
         <div class="w-full max-w-screen-2xl mx-auto flex flex-wrap items-center justify-center gap-2">
             <span id="footer-custom-text" class="hidden"></span>
-            <span id="app-version-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background-color: var(--accent-dark);">v4.2</span>
+            <span id="app-version-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background-color: var(--accent-dark);">v4.4</span>
         </div>
     </footer>
 
@@ -1461,7 +1492,7 @@
         // ==========================================
         // DATA & KEADAAN (STATE) APLIKASI
         // ==========================================
-        const APP_VERSION = 'v4.2';
+        const APP_VERSION = 'v4.4';
         const DEFAULT_APP_TITLE = "Bingkai Majlis";
         const DEFAULT_EVENT_NAME = "Walimatulurus Ali & Siti";
         const DEFAULT_BGM_URL = "https://cdn.pixabay.com/download/audio/2021/11/23/audio_64b2dd1bce.mp3";
@@ -1546,6 +1577,7 @@
             adminViewMode: 'grid',
             selectedIds: new Set(),
             photoMeta: {},
+            lightboxPhotoId: null,
             bgmUrl: DEFAULT_BGM_URL,
             bgmVolume: 0.5,
             bgmPreviewTimer: null,
@@ -1554,7 +1586,8 @@
             adminDirty: false,
             pendingClearPassword: false,
             pendingLeaveAction: null,
-            adminSavedSnapshot: null
+            adminSavedSnapshot: null,
+            lightboxPhotoId: null
         };
 
         // Dedahkan fungsi ke skop global untuk atribut onclick di HTML
@@ -1611,6 +1644,10 @@
         window.confirmDeleteSingle = confirmDeleteSingle;
         window.confirmDeleteSelected = confirmDeleteSelected;
         window.closeConfirmModal = closeConfirmModal;
+        window.openAdminLightbox = openAdminLightbox;
+        window.closeAdminLightbox = closeAdminLightbox;
+        window.prevLightboxPhoto = prevLightboxPhoto;
+        window.nextLightboxPhoto = nextLightboxPhoto;
         window.onBgmPresetChange = onBgmPresetChange;
         window.playBgm = playBgm;
         window.stopBgm = stopBgm;
@@ -1841,6 +1878,7 @@
         }
 
         let confirmCallback = null;
+
         function openConfirmModal(title, message, onConfirm) {
             document.getElementById('confirm-title').innerText = title;
             document.getElementById('confirm-message').innerText = message;
@@ -3196,21 +3234,22 @@
         function updateSelectionToolbar() {
             const count = state.selectedIds.size;
             const total = state.photos.length;
-            document.getElementById('selected-count').innerText = count;
-            document.getElementById('btn-download-selected').disabled = count === 0;
-            document.getElementById('btn-delete-selected').disabled = count === 0;
+            const countEl = document.getElementById('selected-count');
             const selectAllEl = document.getElementById('admin-select-all');
-            if (selectAllEl) {
-                selectAllEl.checked = total > 0 && count === total;
-            }
+            const dlBtn = document.getElementById('btn-download-selected');
+            const delBtn = document.getElementById('btn-delete-selected');
+
+            if (countEl) countEl.innerText = count;
+            if (selectAllEl) selectAllEl.checked = total > 0 && count === total;
+            if (dlBtn) dlBtn.disabled = count === 0;
+            if (delBtn) delBtn.disabled = count === 0;
         }
 
-        function triggerPhotoDownload(photo, index = 0) {
-            const safeAuthor = (photo.author || 'tetamu').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+        function triggerImageDownload(url, filename) {
+            if (!url) return;
             const link = document.createElement('a');
-            link.href = photo.url;
-            link.download = `bingkai-majlis-${safeAuthor}-${index + 1}.jpg`;
-            link.target = '_blank';
+            link.href = url;
+            link.download = filename;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -3219,17 +3258,61 @@
         function downloadSinglePhoto(id) {
             const photo = state.photos.find(p => p.id === id);
             if (!photo) return;
-            triggerPhotoDownload(photo, 0);
-            showToast('Memuat turun gambar... ⬇️', '#4B6043');
+            const safeAuthor = (photo.author || 'tetamu').replace(/[^a-zA-Z0-9-_]+/g, '-');
+            triggerImageDownload(photo.url, `Bingkai-Majlis-${safeAuthor}-${id}.jpg`);
+            showToast('Gambar dimuat turun! ⬇️', '#4B6043');
         }
 
         function downloadSelectedPhotos() {
-            const selected = state.photos.filter(p => state.selectedIds.has(p.id));
-            if (selected.length === 0) return;
-            selected.forEach((photo, idx) => {
-                setTimeout(() => triggerPhotoDownload(photo, idx), idx * 250);
+            const ids = Array.from(state.selectedIds);
+            if (ids.length === 0) return;
+            ids.forEach((id, idx) => {
+                const photo = state.photos.find(p => p.id === id);
+                if (!photo) return;
+                setTimeout(() => {
+                    const safeAuthor = (photo.author || 'tetamu').replace(/[^a-zA-Z0-9-_]+/g, '-');
+                    triggerImageDownload(photo.url, `Bingkai-Majlis-${safeAuthor}-${id}.jpg`);
+                }, idx * 180);
             });
-            showToast(`Memuat turun ${selected.length} gambar... ⬇️`, '#4B6043');
+            showToast(`Memuat turun ${ids.length} gambar... ⬇️`, '#4B6043');
+        }
+
+        function openAdminLightbox(id) {
+            const photo = state.photos.find(p => p.id === id);
+            if (!photo) return;
+            state.lightboxPhotoId = id;
+            const meta = state.photoMeta[id] || { width: '...', height: '...', sizeText: '...' };
+            const dimText = meta.width === '...' ? '' : ` • ${meta.width} × ${meta.height} px`;
+
+            document.getElementById('lightbox-author').innerText = photo.author || 'Tetamu Majlis';
+            document.getElementById('lightbox-meta').innerText = `${photo.time || ''}${dimText} • ${meta.sizeText}`;
+            document.getElementById('lightbox-caption').innerText = photo.caption || '';
+            const imgEl = document.getElementById('lightbox-img');
+            imgEl.src = photo.url;
+            imgEl.onerror = () => { imgEl.src = 'https://placehold.co/600x750/222/fff?text=Imej+Tiada'; };
+
+            document.getElementById('lightbox-download-btn').onclick = () => downloadSinglePhoto(id);
+            document.getElementById('lightbox-delete-btn').onclick = () => confirmDeleteSingle(id);
+            document.getElementById('admin-lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeAdminLightbox() {
+            state.lightboxPhotoId = null;
+            document.getElementById('admin-lightbox-modal').classList.add('hidden');
+        }
+
+        function prevLightboxPhoto() {
+            if (!state.lightboxPhotoId || state.photos.length === 0) return;
+            const idx = state.photos.findIndex(p => p.id === state.lightboxPhotoId);
+            const prevIdx = (idx - 1 + state.photos.length) % state.photos.length;
+            openAdminLightbox(state.photos[prevIdx].id);
+        }
+
+        function nextLightboxPhoto() {
+            if (!state.lightboxPhotoId || state.photos.length === 0) return;
+            const idx = state.photos.findIndex(p => p.id === state.lightboxPhotoId);
+            const nextIdx = (idx + 1) % state.photos.length;
+            openAdminLightbox(state.photos[nextIdx].id);
         }
 
         async function executeDeletePhotos(ids) {
@@ -3239,6 +3322,7 @@
                         const photoDocRef = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'photos', id);
                         await fsMod.deleteDoc(photoDocRef);
                         state.selectedIds.delete(id);
+                        if (state.lightboxPhotoId === id) closeAdminLightbox();
                     }
                     showToast(`${ids.length} gambar dipadam dari database! 🗑️`, '#D97706');
                 } catch (err) {
@@ -3248,7 +3332,10 @@
             } else {
                 const idSet = new Set(ids);
                 state.photos = state.photos.filter(p => !idSet.has(p.id));
-                ids.forEach(id => state.selectedIds.delete(id));
+                ids.forEach(id => {
+                    state.selectedIds.delete(id);
+                    if (state.lightboxPhotoId === id) closeAdminLightbox();
+                });
                 renderAll();
                 showToast(`${ids.length} gambar telah dipadam! 🗑️`, '#D97706');
             }
@@ -3303,13 +3390,18 @@
                                     </label>
                                     <span class="text-[10px] font-medium px-2 py-0.5 bg-white border theme-border rounded-full theme-text-muted">${photo.time || ''}</span>
                                 </div>
-                                <div class="aspect-square w-full border theme-border rounded-xl overflow-hidden mb-2.5 bg-white">
-                                    <img src="${photo.url}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/eee/333?text=Imej+Tiada'">
-                                </div>
+                                <button type="button" onclick="openAdminLightbox('${photo.id}')" title="Klik untuk pratonton penuh" class="block aspect-square w-full border theme-border rounded-xl overflow-hidden mb-2.5 bg-white group relative text-left">
+                                    <img src="${photo.url}" class="w-full h-full object-cover transition duration-200 group-hover:scale-[1.03]" onerror="this.src='https://placehold.co/400x400/eee/333?text=Imej+Tiada'">
+                                    <span class="opacity-0 group-hover:opacity-100 transition absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">🔍 Penuh</span>
+                                </button>
                                 <p class="text-xs theme-text-secondary line-clamp-2 mb-2.5">${photo.caption}</p>
                                 <div class="flex flex-wrap gap-1.5 text-[10px] font-medium mb-3">
-                                    <span id="meta-dim-${photo.id}" class="bg-white px-2 py-0.5 border theme-border rounded-full theme-text-secondary">${dimText}</span>
-                                    <span id="meta-size-${photo.id}" class="theme-bg-soft px-2 py-0.5 border rounded-full">${meta.sizeText}</span>
+                                    <span class="bg-white px-2 py-0.5 border theme-border rounded-full theme-text-secondary">
+                                        📐 <span id="meta-dim-${photo.id}">${dimText}</span>
+                                    </span>
+                                    <span class="theme-bg-soft px-2 py-0.5 border rounded-full">
+                                        💾 <span id="meta-size-${photo.id}">${meta.sizeText}</span>
+                                    </span>
                                 </div>
                             </div>
                             <div class="flex gap-2">
@@ -3334,9 +3426,9 @@
                         <div class="editorial-card-sm p-3.5 theme-bg-muted flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
                             <div class="flex items-center gap-3 w-full sm:w-auto">
                                 <input type="checkbox" ${checked} onchange="toggleSelectPhoto('${photo.id}', this.checked)" class="ed-checkbox">
-                                <div class="w-16 h-20 flex-shrink-0 border theme-border rounded-xl overflow-hidden bg-white">
-                                    <img src="${photo.url}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x250/eee/333?text=Imej'">
-                                </div>
+                                <button type="button" onclick="openAdminLightbox('${photo.id}')" title="Klik untuk pratonton penuh" class="w-16 h-20 flex-shrink-0 border theme-border rounded-xl overflow-hidden bg-white group relative">
+                                    <img src="${photo.url}" class="w-full h-full object-cover transition duration-200 group-hover:scale-105" onerror="this.src='https://placehold.co/200x250/eee/333?text=Imej'">
+                                </button>
                                 <div class="sm:hidden flex-1 min-w-0">
                                     <p class="text-xs font-semibold theme-text-primary truncate">${photo.author}</p>
                                     <p class="text-[11px] theme-text-muted">${photo.time || ''}</p>
@@ -3631,6 +3723,11 @@
                 document.addEventListener('keydown', (e) => {
                     if (e.key === 'Escape' && isPseudoFullscreen) {
                         exitPseudoFullscreen();
+                    }
+                    if (state.lightboxPhotoId) {
+                        if (e.key === 'Escape') closeAdminLightbox();
+                        if (e.key === 'ArrowLeft') prevLightboxPhoto();
+                        if (e.key === 'ArrowRight') nextLightboxPhoto();
                     }
                 });
                 window.addEventListener('beforeunload', (e) => {
