@@ -106,6 +106,16 @@
             animation: floatIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
+        /* Animasi Indikator Speaker Piksel Semasa Lagu Dimainkan */
+        @keyframes pixelSpeakerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .speaker-playing svg {
+            animation: pixelSpeakerPulse 1s steps(2, end) infinite;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 10px;
@@ -127,6 +137,43 @@
     <!-- Notifikasi Toast (Ganti alert) -->
     <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+    <!-- Elemen Audio Lagu Latar (Pixabay Music) -->
+    <audio id="bgm-player" loop preload="none"></audio>
+
+    <!-- Modal Log Masuk Admin (Jika Kata Laluan Ditetapkan) -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="pixel-card bg-[#FFF8E7] w-full max-w-sm p-5 space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-[#1E1E2E] pb-2">
+                <h3 class="font-pixel-title text-sm font-bold flex items-center gap-2">🔒 AKSES ADMIN</h3>
+                <button onclick="closeAdminLogin()" class="text-xs font-bold text-[#EF476F] underline">Batal</button>
+            </div>
+            <p class="text-xs text-gray-700 font-medium">Ruangan ini dilindungi kata laluan. Sila masukkan kata laluan admin untuk meneruskan.</p>
+            <div class="space-y-2">
+                <input type="password" id="admin-login-input" onkeydown="if(event.key==='Enter') verifyAdminLogin()" placeholder="Masukkan kata laluan..." class="pixel-input w-full px-3 py-2 text-sm bg-white">
+                <p id="admin-login-error" class="hidden text-xs font-bold text-[#EF476F]">❌ Kata laluan salah. Cuba lagi.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeAdminLogin()" class="pixel-btn flex-1 bg-white py-2 text-xs">BATAL</button>
+                <button onclick="verifyAdminLogin()" class="pixel-btn flex-1 bg-[#06D6A0] py-2 text-xs">🔓 MASUK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Popup Amaran Pengesahan Padam (Ganti confirm) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="pixel-card bg-white w-full max-w-sm p-5 space-y-4">
+            <div class="flex items-center gap-2 border-b-2 border-[#1E1E2E] pb-2 text-[#EF476F]">
+                <span class="text-xl">⚠️</span>
+                <h3 id="confirm-modal-title" class="font-pixel-title text-sm font-bold">AMARAN PADAM</h3>
+            </div>
+            <p id="confirm-modal-message" class="text-sm font-medium text-[#1E1E2E]">Adakah anda pasti mahu memadam item ini?</p>
+            <div class="flex gap-3 pt-1">
+                <button onclick="closeConfirmModal()" class="pixel-btn flex-1 bg-[#FFF8E7] py-2 text-xs">BATAL</button>
+                <button onclick="executeConfirmAction()" class="pixel-btn flex-1 bg-[#EF476F] text-white py-2 text-xs">🗑️ YA, PADAM</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Bar Navigasi Utama (Penukar 3 Mod) -->
     <header class="sticky top-0 z-40 bg-[#FFD166] border-b-4 border-[#1E1E2E] px-3 py-3 shadow-md">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -140,7 +187,7 @@
                 </div>
             </div>
 
-            <!-- 3 Tab Mod -->
+            <!-- 3 Tab Mod & Indikator Speaker Lagu Latar -->
             <nav class="flex items-center gap-2">
                 <button onclick="switchMode('guest')" id="tab-guest" class="pixel-btn px-3 py-1.5 text-xs bg-white text-[#1E1E2E]">
                     📱 Pelawat
@@ -150,6 +197,16 @@
                 </button>
                 <button onclick="switchMode('admin')" id="tab-admin" class="pixel-btn px-3 py-1.5 text-xs bg-[#70D6FF] text-[#1E1E2E]">
                     ⚙️ Admin
+                </button>
+                <!-- Indikator Speaker Piksel (Kelihatan di Semua Mod) -->
+                <button onclick="toggleBgmQuick()" id="bgm-speaker-btn" title="Hidupkan Lagu Latar" aria-label="Hidupkan atau matikan lagu latar" class="pixel-btn relative p-1.5 bg-[#FFF8E7] text-[#1E1E2E] flex items-center justify-center">
+                    <span id="bgm-speaker-icon" class="w-5 h-5 flex items-center justify-center">
+                        <!-- Ikon Speaker Piksel (Mati) -->
+                        <svg viewBox="0 0 16 16" class="w-5 h-5 fill-current" shape-rendering="crispEdges">
+                            <path d="M2 6h3v4H2V6zm3-1h1v6H5V5zm1-1h1v8H6V4zm1-1h1v10H7V3zm3 3h1v1h-1V6zm3 0h1v1h-1V6zm-2 1h2v2h-2V7zm-1 2h1v1h-1V9zm3 0h1v1h-1V9z"/>
+                        </svg>
+                    </span>
+                    <span id="bgm-speaker-dot" class="hidden absolute -top-1.5 -right-1.5 w-3 h-3 bg-[#06D6A0] border-2 border-[#1E1E2E] rounded-full"></span>
                 </button>
             </nav>
         </div>
@@ -306,16 +363,21 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- 3. MOD ADMIN (TANPA KATA LALUAN)           -->
+        <!-- 3. MOD ADMIN (TETAPAN, MUZIK & GALERI)     -->
         <!-- ========================================== -->
         <section id="view-admin" class="hidden space-y-6">
             
-            <!-- Tetapan Majlis & QR -->
+            <!-- Baris 1: Tetapan Majlis & Kod QR -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="md:col-span-2 pixel-card p-5 bg-white space-y-4">
-                    <div class="flex items-center gap-2 border-b-2 border-[#1E1E2E] pb-2">
-                        <span class="text-xl">⚙️</span>
-                        <h2 class="font-pixel-title text-base font-bold">TETAPAN MAJLIS</h2>
+                    <div class="flex items-center justify-between gap-2 border-b-2 border-[#1E1E2E] pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">⚙️</span>
+                            <h2 class="font-pixel-title text-base font-bold">TETAPAN MAJLIS</h2>
+                        </div>
+                        <button id="btn-lock-admin" onclick="lockAdminSession()" class="hidden pixel-btn bg-[#FFD166] px-3 py-1 text-[10px]">
+                            🔒 KUNCI ADMIN
+                        </button>
                     </div>
                     
                     <div class="space-y-3">
@@ -350,20 +412,136 @@
                 </div>
             </div>
 
-            <!-- Pengurusan Galeri (Padam Gambar) -->
+            <!-- Baris 2: Ruang Khas Tetapan Kata Laluan & Lagu Latar Pixabay -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- 1. Tetapan Keselamatan / Kata Laluan Admin -->
+                <div class="pixel-card p-5 bg-white space-y-4">
+                    <div class="flex items-center justify-between border-b-2 border-[#1E1E2E] pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🔐</span>
+                            <h2 class="font-pixel-title text-sm sm:text-base font-bold">KATA LALUAN ADMIN</h2>
+                        </div>
+                        <span id="admin-pass-status" class="text-[10px] font-pixel-title px-2 py-1 rounded border-2 border-[#1E1E2E] bg-[#FFF8E7]">
+                            TERBUKA
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-gray-600">Simpan atau tukar kata laluan terus ke pangkalan data Firebase untuk melindungi tab Admin daripada tetamu.</p>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">KATA LALUAN BAHARU:</label>
+                            <div class="flex gap-2">
+                                <input type="password" id="admin-new-password" placeholder="Masukkan kata laluan baharu..." class="pixel-input flex-1 px-3 py-2 text-sm bg-white">
+                                <button type="button" onclick="togglePasswordVisibility('admin-new-password', this)" class="pixel-btn bg-[#FFF8E7] px-3 py-2 text-xs" title="Lihat/Sorok">👁️</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="saveAdminPassword()" class="pixel-btn flex-1 bg-[#06D6A0] px-4 py-2 text-xs">
+                                💾 SIMPAN KE DATABASE
+                            </button>
+                            <button onclick="clearAdminPassword()" class="pixel-btn bg-[#FF85A1] px-3 py-2 text-xs" title="Buang kata laluan supaya tab Admin terbuka">
+                                🔓 BUANG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Tetapan Lagu Latar Majlis (Pixabay Music) -->
+                <div class="pixel-card p-5 bg-white space-y-4">
+                    <div class="flex items-center justify-between border-b-2 border-[#1E1E2E] pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🎵</span>
+                            <h2 class="font-pixel-title text-sm sm:text-base font-bold">LAGU LATAR (PIXABAY)</h2>
+                        </div>
+                        <span id="bgm-status-badge" class="text-[10px] font-pixel-title px-2 py-1 rounded border-2 border-[#1E1E2E] bg-[#FFF8E7]">
+                            ⏹ BERHENTI
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">PILIH LAGU SANTAI MAJLIS:</label>
+                            <select id="bgm-track-select" onchange="handleBgmTrackChange()" class="pixel-input w-full px-3 py-2 text-sm bg-white font-medium">
+                                <option value="https://cdn.pixabay.com/download/audio/2021/11/23/audio_64b2dd1bce.mp3?filename=just-relax-11157.mp3">🎸 Just Relax - Lesfm (Akustik Santai)</option>
+                                <option value="https://cdn.pixabay.com/download/audio/2022/03/19/audio_5a4e1bdcb5.mp3?filename=relaxing-piano-music-13521.mp3">🎹 Relaxing Piano Music (Piano Majlis)</option>
+                                <option value="https://cdn.pixabay.com/download/audio/2022/10/30/audio_ba02fef115.mp3?filename=relaxing-music-vol1-124477.mp3">🌿 Relaxing Ambient Vol.1 (Tenang)</option>
+                                <option value="custom">🔗 Pautan MP3 Pixabay Tersuai...</option>
+                            </select>
+                        </div>
+
+                        <div id="bgm-custom-url-wrap" class="hidden">
+                            <label class="block text-xs font-bold mb-1">PAUTAN MP3 PIXABAY TERSUAI:</label>
+                            <input type="url" id="bgm-custom-url" placeholder="https://cdn.pixabay.com/download/audio/..." class="pixel-input w-full px-3 py-2 text-xs bg-white">
+                        </div>
+
+                        <!-- Kawalan Mainkan / Previu / Hentikan -->
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="playBgm(false)" class="pixel-btn flex-1 bg-[#06D6A0] px-3 py-2 text-xs">
+                                ▶ MAINKAN
+                            </button>
+                            <button onclick="playBgm(true)" class="pixel-btn flex-1 bg-[#70D6FF] px-3 py-2 text-xs">
+                                🎧 PREVIU (15s)
+                            </button>
+                            <button onclick="stopBgm()" class="pixel-btn bg-[#EF476F] text-white px-3 py-2 text-xs">
+                                ⏹ HENTI
+                            </button>
+                        </div>
+
+                        <!-- Kelantangan & Simpan -->
+                        <div class="flex items-center justify-between gap-3 pt-1">
+                            <div class="flex items-center gap-2 flex-1">
+                                <span class="text-xs font-bold">🔊</span>
+                                <input type="range" id="bgm-volume-slider" min="0" max="100" value="50" oninput="setBgmVolume(this.value)" class="w-full accent-[#1E1E2E] cursor-pointer">
+                                <span id="bgm-volume-label" class="text-xs font-bold w-9 text-right">50%</span>
+                            </div>
+                            <button onclick="saveBgmSettings()" class="pixel-btn bg-[#FFD166] px-3 py-1.5 text-[11px]">
+                                💾 SIMPAN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 3: Pengurusan Galeri (Pandangan Grid/Detail & Pilih Checkbox) -->
             <div class="pixel-card p-5 bg-white space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#1E1E2E] pb-3">
                     <div>
-                        <h2 class="font-pixel-title text-base font-bold">URUS GALERI GAMBAR</h2>
-                        <p class="text-xs text-gray-600">Padam gambar yang tidak sesuai. Perubahan akan terus hilang di paparan pelawat & layar skrin.</p>
+                        <h2 class="font-pixel-title text-base font-bold">URUS GALERI GAMBAR (<span id="admin-photo-count">0</span>)</h2>
+                        <p class="text-xs text-gray-600">Pilih gambar untuk muat turun atau padam, atau tukar paparan antara thumbnail & detail penuh.</p>
                     </div>
-                    <button onclick="resetDemoData()" class="pixel-btn bg-[#70D6FF] px-3 py-1.5 text-xs">
-                        🔄 RESET DEMO
-                    </button>
+
+                    <!-- Penukar Pandangan Galeri (Thumbnail vs Detail) -->
+                    <div class="flex items-center gap-2">
+                        <button id="btn-view-grid" onclick="setAdminGalleryView('grid')" class="pixel-btn bg-[#FFD166] px-3 py-1.5 text-xs">
+                            ▦ THUMBNAIL
+                        </button>
+                        <button id="btn-view-detail" onclick="setAdminGalleryView('detail')" class="pixel-btn bg-white px-3 py-1.5 text-xs">
+                            ☰ DETAIL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bar Tindakan Pilihan Pukal (Checkbox) -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-[#FFF8E7] p-3 border-2 border-[#1E1E2E] rounded-lg">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="admin-select-all" onchange="toggleSelectAllPhotos(this.checked)" class="w-4 h-4 accent-[#1E1E2E] cursor-pointer">
+                        <span class="text-xs font-bold">PILIH SEMUA (<span id="admin-selected-count">0</span> dipilih)</span>
+                    </label>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-batch-download" onclick="downloadSelectedPhotos()" disabled class="pixel-btn bg-[#70D6FF] px-3 py-1.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed">
+                            ⬇️ MUAT TURUN PILIHAN
+                        </button>
+                        <button id="btn-batch-delete" onclick="confirmDeleteSelectedPhotos()" disabled class="pixel-btn bg-[#EF476F] text-white px-3 py-1.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed">
+                            🗑️ PADAM PILIHAN
+                        </button>
+                    </div>
                 </div>
 
                 <div id="admin-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Kad pengurusan gambar admin -->
+                    <!-- Kad / Baris pengurusan gambar admin -->
                 </div>
             </div>
         </section>
@@ -381,11 +559,13 @@
         // ==========================================
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // Konfigurasi Firebase Projek Anda (allapps-6767)
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'allapps-6767';
+        // Ditetapkan terus kepada 'allapps-6767' supaya sentiasa merujuk laluan:
+        // artifacts/allapps-6767/public/data/photos & settings/event
+        const appId = 'allapps-6767';
         const firebaseConfig = {
             apiKey: "AIzaSyDU9mhDkqbwN1C4I7CuzURPwheJJW4nDlc",
             authDomain: "allapps-6767.firebaseapp.com",
@@ -395,7 +575,7 @@
             appId: "1:633759266044:web:9e79d78d8ddc633f679379",
             measurementId: "G-WTT89EL4TC"
         };
-        
+
         let app, analytics, db, auth, user = null;
         let useFirebase = false;
 
@@ -433,12 +613,23 @@
         let state = {
             mode: 'guest', // 'guest' | 'screen' | 'admin'
             eventName: DEFAULT_EVENT_NAME,
+            adminPassword: '', // Disimpan terus di Firestore (settings/event)
+            adminUnlocked: false,
+            adminGalleryView: 'grid', // 'grid' | 'detail'
+            selectedPhotos: new Set(),
+            bgmUrl: 'https://cdn.pixabay.com/download/audio/2021/11/23/audio_64b2dd1bce.mp3?filename=just-relax-11157.mp3',
+            bgmVolume: 50,
+            bgmPreviewTimer: null,
             photos: [...DEFAULT_PHOTOS],
             tempImage: null,
             currentSlide: 0,
             autoPlay: true,
             slideInterval: null
         };
+
+        // Cache dimensi gambar & tindakan modal pengesahan
+        const imageDimCache = {};
+        let pendingConfirmAction = null;
 
         // Dedahkan fungsi ke skop global untuk atribut onclick di HTML
         window.switchMode = switchMode;
@@ -452,9 +643,31 @@
         window.toggleAutoPlay = toggleAutoPlay;
         window.saveEventName = saveEventName;
         window.setQuickName = setQuickName;
-        window.deletePhoto = deletePhoto;
-        window.resetDemoData = resetDemoData;
         window.downloadQR = downloadQR;
+        // Fungsi baharu Admin
+        window.verifyAdminLogin = verifyAdminLogin;
+        window.closeAdminLogin = closeAdminLogin;
+        window.lockAdminSession = lockAdminSession;
+        window.saveAdminPassword = saveAdminPassword;
+        window.clearAdminPassword = clearAdminPassword;
+        window.togglePasswordVisibility = togglePasswordVisibility;
+        window.setAdminGalleryView = setAdminGalleryView;
+        window.togglePhotoSelection = togglePhotoSelection;
+        window.toggleSelectAllPhotos = toggleSelectAllPhotos;
+        window.downloadSinglePhoto = downloadSinglePhoto;
+        window.downloadSelectedPhotos = downloadSelectedPhotos;
+        window.confirmDeleteSinglePhoto = confirmDeleteSinglePhoto;
+        window.confirmDeleteSelectedPhotos = confirmDeleteSelectedPhotos;
+        window.closeConfirmModal = closeConfirmModal;
+        window.executeConfirmAction = executeConfirmAction;
+        window.recordImageDimensions = recordImageDimensions;
+        // Fungsi Lagu Latar Pixabay
+        window.handleBgmTrackChange = handleBgmTrackChange;
+        window.playBgm = playBgm;
+        window.stopBgm = stopBgm;
+        window.toggleBgmQuick = toggleBgmQuick;
+        window.setBgmVolume = setBgmVolume;
+        window.saveBgmSettings = saveBgmSettings;
 
         // ==========================================
         // INISIALISASI FIREBASE & PENDENGAR MASA NYATA
@@ -475,72 +688,60 @@
                 db = getFirestore(app);
                 auth = getAuth(app);
 
-                // Cuba log masuk jika Authentication diaktifkan di Firebase Console
                 try {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
+                    await signInAnonymously(auth);
                     user = auth.currentUser;
                 } catch (authErr) {
                     console.warn("Firebase Auth belum diaktifkan di projek ini, meneruskan tanpa Auth:", authErr.code);
                 }
                 useFirebase = true;
 
-                // RULE 1: Laluan Awam yang ketat
+                // Laluan Awam Firestore: artifacts/allapps-6767/public/data/
                 const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'event');
                 const photosColRef = collection(db, 'artifacts', appId, 'public', 'data', 'photos');
 
-                // Dengar perubahan Nama Majlis secara masa nyata
+                // Dengar perubahan Tetapan (Nama Majlis, Kata Laluan Admin, Lagu Latar)
                 onSnapshot(settingsDocRef, (snapshot) => {
-                    if (snapshot.exists() && snapshot.data().name) {
-                        state.eventName = snapshot.data().name;
+                    if (snapshot.exists()) {
+                        const data = snapshot.data();
+                        if (data.name) state.eventName = data.name;
+                        state.adminPassword = typeof data.adminPassword === 'string' ? data.adminPassword : '';
+                        if (typeof data.bgmUrl === 'string' && data.bgmUrl.trim()) {
+                            state.bgmUrl = data.bgmUrl.trim();
+                        }
+                        if (typeof data.bgmVolume === 'number') {
+                            state.bgmVolume = data.bgmVolume;
+                        }
                         syncEventNameUI();
+                        syncAdminSecurityUI();
+                        syncBgmUI();
                     }
                 }, (error) => {
                     console.warn("Akses tetapan Firestore ditolak (periksa Firestore Rules):", error.message);
                 });
 
-                // Dengar perubahan Galeri Gambar secara masa nyata (RULE 2: Tanpa query kompleks)
+                // Dengar perubahan Galeri Gambar secara masa nyata
                 onSnapshot(photosColRef, (snapshot) => {
                     const cloudPhotos = [];
                     snapshot.forEach((docSnap) => {
                         cloudPhotos.push({ id: docSnap.id, ...docSnap.data() });
                     });
-                    // Susun di dalam memori JavaScript (paling baharu di atas)
+                    // Susun paling baharu di atas
                     cloudPhotos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    
-                    if (cloudPhotos.length > 0) {
-                        state.photos = cloudPhotos;
-                    } else {
-                        state.photos = [];
-                    }
+                    state.photos = cloudPhotos;
+
+                    // Bersihkan pilihan checkbox bagi gambar yang sudah tiada
+                    const validIds = new Set(cloudPhotos.map(p => p.id));
+                    state.selectedPhotos.forEach(id => {
+                        if (!validIds.has(id)) state.selectedPhotos.delete(id);
+                    });
+
                     renderAll();
                 }, (error) => {
                     console.warn("Akses galeri Firestore ditolak (periksa Firestore Rules):", error.message);
                     useFirebase = false;
                     renderAll();
                     showToast('Mod Demo aktif: Semak Firestore Rules anda.', '#FFD166');
-                });
-
-                // Dengar perubahan Galeri Gambar secara masa nyata (RULE 2: Tanpa query kompleks)
-                onSnapshot(photosColRef, (snapshot) => {
-                    const cloudPhotos = [];
-                    snapshot.forEach((docSnap) => {
-                        cloudPhotos.push({ id: docSnap.id, ...docSnap.data() });
-                    });
-                    // Susun di dalam memori JavaScript (paling baharu di atas)
-                    cloudPhotos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    
-                    if (cloudPhotos.length > 0) {
-                        state.photos = cloudPhotos;
-                    } else {
-                        state.photos = [];
-                    }
-                    renderAll();
-                }, (error) => {
-                    console.error("Ralat membaca galeri:", error);
                 });
 
                 showToast('Tersambung ke Storan Awan! ☁️', '#06D6A0');
@@ -556,6 +757,7 @@
         // ==========================================
         function showToast(message, bgColor = '#06D6A0') {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const toast = document.createElement('div');
             toast.className = 'pixel-card-sm px-4 py-2 text-xs font-pixel-title text-[#1E1E2E] pointer-events-auto transition-all duration-300';
             toast.style.backgroundColor = bgColor;
@@ -573,37 +775,96 @@
         // SINKRONISASI UI
         // ==========================================
         function syncEventNameUI() {
-            document.getElementById('nav-event-name').innerText = state.eventName;
-            document.getElementById('guest-event-title').innerText = state.eventName;
-            document.getElementById('screen-event-title').innerText = state.eventName;
-            document.getElementById('preview-frame-title').innerText = state.eventName;
-            document.getElementById('admin-event-input').value = state.eventName;
+            const navName = document.getElementById('nav-event-name');
+            if (navName) navName.innerText = state.eventName;
+            const guestTitle = document.getElementById('guest-event-title');
+            if (guestTitle) guestTitle.innerText = state.eventName;
+            const screenTitle = document.getElementById('screen-event-title');
+            if (screenTitle) screenTitle.innerText = state.eventName;
+            const previewTitle = document.getElementById('preview-frame-title');
+            if (previewTitle) previewTitle.innerText = state.eventName;
+            const adminInput = document.getElementById('admin-event-input');
+            if (adminInput) adminInput.value = state.eventName;
+        }
+
+        function syncAdminSecurityUI() {
+            const statusBadge = document.getElementById('admin-pass-status');
+            const lockBtn = document.getElementById('btn-lock-admin');
+            const hasPass = Boolean(state.adminPassword && state.adminPassword.trim().length > 0);
+
+            if (statusBadge) {
+                statusBadge.innerText = hasPass ? '🔒 BERKUNCI' : 'TERBUKA';
+                statusBadge.style.backgroundColor = hasPass ? '#06D6A0' : '#FFF8E7';
+            }
+            if (lockBtn) {
+                if (hasPass) lockBtn.classList.remove('hidden');
+                else lockBtn.classList.add('hidden');
+            }
+        }
+
+        function syncBgmUI() {
+            const select = document.getElementById('bgm-track-select');
+            const customWrap = document.getElementById('bgm-custom-url-wrap');
+            const customInput = document.getElementById('bgm-custom-url');
+            const volSlider = document.getElementById('bgm-volume-slider');
+            const volLabel = document.getElementById('bgm-volume-label');
+            const player = document.getElementById('bgm-player');
+
+            if (select) {
+                const options = Array.from(select.options).map(o => o.value);
+                if (options.includes(state.bgmUrl)) {
+                    select.value = state.bgmUrl;
+                    if (customWrap) customWrap.classList.add('hidden');
+                } else {
+                    select.value = 'custom';
+                    if (customWrap) customWrap.classList.remove('hidden');
+                    if (customInput) customInput.value = state.bgmUrl;
+                }
+            }
+            if (volSlider) volSlider.value = state.bgmVolume;
+            if (volLabel) volLabel.innerText = `${state.bgmVolume}%`;
+            if (player) player.volume = state.bgmVolume / 100;
         }
 
         function renderAll() {
             syncEventNameUI();
+            syncAdminSecurityUI();
+            syncBgmUI();
             renderGuestFeed();
             renderScreenStage();
             renderAdminGallery();
         }
 
         // ==========================================
-        // PENUKAR 3 MOD PANDANGAN
+        // PENUKAR 3 MOD PANDANGAN & LOG MASUK ADMIN
         // ==========================================
         function switchMode(newMode) {
+            // Semak kata laluan jika cuba membuka mod Admin
+            if (newMode === 'admin' && state.adminPassword && !state.adminUnlocked) {
+                const modal = document.getElementById('admin-login-modal');
+                const input = document.getElementById('admin-login-input');
+                const err = document.getElementById('admin-login-error');
+                if (input) input.value = '';
+                if (err) err.classList.add('hidden');
+                if (modal) modal.classList.remove('hidden');
+                setTimeout(() => input && input.focus(), 50);
+                return;
+            }
+
             state.mode = newMode;
-            
+
             document.getElementById('view-guest').classList.add('hidden');
             document.getElementById('view-screen').classList.add('hidden');
             document.getElementById('view-admin').classList.add('hidden');
 
             ['guest', 'screen', 'admin'].forEach(m => {
                 const btn = document.getElementById(`tab-${m}`);
-                btn.classList.remove('ring-4', 'ring-[#1E1E2E]/30', 'scale-105');
+                if (btn) btn.classList.remove('ring-4', 'ring-[#1E1E2E]/30', 'scale-105');
             });
 
             document.getElementById(`view-${newMode}`).classList.remove('hidden');
-            document.getElementById(`tab-${newMode}`).classList.add('scale-105');
+            const activeTab = document.getElementById(`tab-${newMode}`);
+            if (activeTab) activeTab.classList.add('scale-105');
 
             if (newMode === 'screen') {
                 renderScreenStage();
@@ -611,18 +872,112 @@
             } else {
                 stopAutoSlide();
             }
+
+            if (newMode === 'admin') {
+                renderAdminGallery();
+            }
+        }
+
+        function verifyAdminLogin() {
+            const input = document.getElementById('admin-login-input');
+            const err = document.getElementById('admin-login-error');
+            const entered = input ? input.value : '';
+
+            if (entered === state.adminPassword) {
+                state.adminUnlocked = true;
+                closeAdminLogin();
+                switchMode('admin');
+                showToast('Akses Admin dibenarkan! 🔓', '#06D6A0');
+            } else {
+                if (err) err.classList.remove('hidden');
+            }
+        }
+
+        function closeAdminLogin() {
+            const modal = document.getElementById('admin-login-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function lockAdminSession() {
+            state.adminUnlocked = false;
+            switchMode('guest');
+            showToast('Sesi Admin dikunci. 🔒', '#FFD166');
+        }
+
+        async function saveAdminPassword() {
+            const input = document.getElementById('admin-new-password');
+            const newPass = input ? input.value.trim() : '';
+            if (!newPass) {
+                showToast('Sila masukkan kata laluan baharu!', '#EF476F');
+                return;
+            }
+            if (useFirebase) {
+                try {
+                    const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'event');
+                    await setDoc(settingsDocRef, { adminPassword: newPass }, { merge: true });
+                    state.adminPassword = newPass;
+                    state.adminUnlocked = true;
+                    if (input) input.value = '';
+                    syncAdminSecurityUI();
+                    showToast('Kata laluan disimpan ke database! 🔐', '#06D6A0');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Gagal menyimpan kata laluan.', '#EF476F');
+                }
+            } else {
+                state.adminPassword = newPass;
+                state.adminUnlocked = true;
+                if (input) input.value = '';
+                syncAdminSecurityUI();
+                showToast('Kata laluan ditetapkan (Mod Demo)! 🔐', '#06D6A0');
+            }
+        }
+
+        async function clearAdminPassword() {
+            if (useFirebase) {
+                try {
+                    const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'event');
+                    await setDoc(settingsDocRef, { adminPassword: '' }, { merge: true });
+                    state.adminPassword = '';
+                    state.adminUnlocked = false;
+                    syncAdminSecurityUI();
+                    showToast('Kata laluan dibuang. Admin terbuka. 🔓', '#FFD166');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Gagal membuang kata laluan.', '#EF476F');
+                }
+            } else {
+                state.adminPassword = '';
+                state.adminUnlocked = false;
+                syncAdminSecurityUI();
+                showToast('Kata laluan dibuang (Mod Demo). 🔓', '#FFD166');
+            }
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (btn) btn.innerText = '🙈';
+            } else {
+                input.type = 'password';
+                if (btn) btn.innerText = '👁️';
+            }
         }
 
         // ==========================================
         // MAMPATAN GAMBAR AUTOMATIK (JIMAT KUOTA SPARK)
         // ==========================================
         function compressImage(file, maxWidth = 800, quality = 0.72) {
-            return new Promise((resolve) => {
+            return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.readAsDataURL(file);
+                reader.onerror = reject;
                 reader.onload = (event) => {
                     const img = new Image();
                     img.src = event.target.result;
+                    img.onerror = reject;
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
                         let width = img.width;
@@ -677,7 +1032,7 @@
 
             const author = document.getElementById('guest-name-input').value.trim() || 'Tetamu Majlis';
             const caption = document.getElementById('guest-caption-input').value.trim() || 'Tahniah & selamat maju jaya! ✨';
-            
+
             const now = new Date();
             const timeStr = now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
 
@@ -712,7 +1067,9 @@
 
         function renderGuestFeed() {
             const container = document.getElementById('guest-feed');
-            document.getElementById('guest-photo-count').innerText = state.photos.length;
+            const countEl = document.getElementById('guest-photo-count');
+            if (countEl) countEl.innerText = state.photos.length;
+            if (!container) return;
 
             if (state.photos.length === 0) {
                 container.innerHTML = `
@@ -729,10 +1086,10 @@
                             <div class="w-7 h-7 bg-[#FFD166] border-2 border-[#1E1E2E] rounded-full flex items-center justify-center text-xs font-bold">
                                 ${(photo.author || 'T').charAt(0).toUpperCase()}
                             </div>
-                            <span class="text-xs font-bold">${photo.author}</span>
+                            <span class="text-xs font-bold">${photo.author || 'Tetamu'}</span>
                         </div>
                         <span class="text-[10px] font-bold px-2 py-0.5 bg-[#FFF8E7] border border-[#1E1E2E] rounded">
-                            ${photo.time}
+                            ${photo.time || ''}
                         </span>
                     </div>
 
@@ -744,7 +1101,7 @@
                     </div>
 
                     <div class="mt-2.5 px-1">
-                        <p class="text-sm leading-snug"><span class="font-bold mr-1">${photo.author}</span>${photo.caption}</p>
+                        <p class="text-sm leading-snug"><span class="font-bold mr-1">${photo.author || 'Tetamu'}</span>${photo.caption || ''}</p>
                         <div class="mt-2 flex items-center justify-between text-[11px] text-gray-500 font-bold">
                             <span>❤️ Disukai ramai</span>
                             <span>#BingkaiMajlis</span>
@@ -761,7 +1118,9 @@
             const stage = document.getElementById('screen-stage');
             const strip = document.getElementById('screen-mini-strip');
             const indicator = document.getElementById('screen-slide-indicator');
-            document.getElementById('screen-photo-count').innerText = state.photos.length;
+            const countEl = document.getElementById('screen-photo-count');
+            if (countEl) countEl.innerText = state.photos.length;
+            if (!stage || !strip || !indicator) return;
 
             if (state.photos.length === 0) {
                 stage.innerHTML = `<div class="text-center p-10"><p class="font-pixel-title text-lg text-gray-400">Menunggu gambar pertama dari tetamu...</p></div>`;
@@ -782,8 +1141,8 @@
                         <img src="${active.url}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x750/eee/333?text=Imej+Tiada'">
                     </div>
                     <div class="pt-3 px-1">
-                        <p class="font-pixel-title text-xs text-[#FF85A1] mb-0.5">@${active.author}</p>
-                        <p class="text-sm font-bold leading-tight">${active.caption}</p>
+                        <p class="font-pixel-title text-xs text-[#FF85A1] mb-0.5">@${active.author || 'Tetamu'}</p>
+                        <p class="text-sm font-bold leading-tight">${active.caption || ''}</p>
                     </div>
                 </div>
             `;
@@ -833,7 +1192,7 @@
         }
 
         // ==========================================
-        // LOGIK MOD ADMIN (KEMAS KINI & PADAM DI AWAN)
+        // LOGIK MOD ADMIN (NAMA MAJLIS, GALERI & PILIHAN)
         // ==========================================
         async function saveEventName() {
             const val = document.getElementById('admin-event-input').value.trim();
@@ -862,66 +1221,429 @@
             saveEventName();
         }
 
-        async function deletePhoto(id) {
-            if (useFirebase) {
-                try {
-                    const photoDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'photos', id);
-                    await deleteDoc(photoDocRef);
-                    showToast('Gambar dipadam dari Firebase! 🗑️', '#FFD166');
-                } catch (err) {
-                    console.error(err);
-                    showToast('Gagal memadam gambar.', '#EF476F');
+        // Pengiraan Saiz Fail & Dimensi Gambar
+        function estimateImageSizeText(url) {
+            if (!url) return 'N/A';
+            if (url.startsWith('data:')) {
+                const base64Part = url.split(',')[1] || '';
+                const bytes = Math.round((base64Part.length * 3) / 4);
+                if (bytes < 1024) return `${bytes} B`;
+                if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+                return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+            }
+            return 'Pautan Luar';
+        }
+
+        function recordImageDimensions(id, imgEl) {
+            if (!imgEl || !imgEl.naturalWidth) return;
+            const dimText = `${imgEl.naturalWidth} × ${imgEl.naturalHeight} px`;
+            imageDimCache[id] = dimText;
+            const badge = document.getElementById(`dim-${id}`);
+            if (badge) badge.innerText = dimText;
+        }
+
+        // Penukar Pandangan Galeri (Thumbnail vs Detail)
+        function setAdminGalleryView(view) {
+            state.adminGalleryView = view;
+            const btnGrid = document.getElementById('btn-view-grid');
+            const btnDetail = document.getElementById('btn-view-detail');
+            if (btnGrid && btnDetail) {
+                btnGrid.style.backgroundColor = view === 'grid' ? '#FFD166' : '#FFFFFF';
+                btnDetail.style.backgroundColor = view === 'detail' ? '#FFD166' : '#FFFFFF';
+            }
+            renderAdminGallery();
+        }
+
+        // Pengurusan Pilihan Checkbox
+        function togglePhotoSelection(id, checked) {
+            if (checked) state.selectedPhotos.add(id);
+            else state.selectedPhotos.delete(id);
+            updateSelectionUI();
+        }
+
+        function toggleSelectAllPhotos(checked) {
+            state.selectedPhotos.clear();
+            if (checked) {
+                state.photos.forEach(p => state.selectedPhotos.add(p.id));
+            }
+            renderAdminGallery();
+        }
+
+        function updateSelectionUI() {
+            const count = state.selectedPhotos.size;
+            const countEl = document.getElementById('admin-selected-count');
+            const selectAll = document.getElementById('admin-select-all');
+            const btnDl = document.getElementById('btn-batch-download');
+            const btnDel = document.getElementById('btn-batch-delete');
+
+            if (countEl) countEl.innerText = count;
+            if (selectAll) {
+                selectAll.checked = state.photos.length > 0 && count === state.photos.length;
+            }
+            if (btnDl) btnDl.disabled = count === 0;
+            if (btnDel) btnDel.disabled = count === 0;
+        }
+
+        // Muat Turun Gambar (Individu & Pukal)
+        async function downloadSinglePhoto(id) {
+            const photo = state.photos.find(p => p.id === id);
+            if (!photo) return;
+            const safeAuthor = (photo.author || 'tetamu').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+            const filename = `BingkaiMajlis_${safeAuthor}_${photo.id}.jpg`;
+
+            try {
+                if (photo.url.startsWith('data:')) {
+                    const link = document.createElement('a');
+                    link.href = photo.url;
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                } else {
+                    const res = await fetch(photo.url);
+                    const blob = await res.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
                 }
-            } else {
-                state.photos = state.photos.filter(p => p.id !== id);
-                renderAll();
-                showToast('Gambar telah dipadam! 🗑️', '#FFD166');
+                showToast('Gambar dimuat turun! ⬇️', '#06D6A0');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal memuat turun gambar ini.', '#EF476F');
             }
         }
 
-        async function resetDemoData() {
-            if (useFirebase) {
-                try {
-                    const photosColRef = collection(db, 'artifacts', appId, 'public', 'data', 'photos');
-                    for (const p of DEFAULT_PHOTOS) {
-                        const { id, ...data } = p;
-                        await addDoc(photosColRef, data);
-                    }
-                    showToast('Gambar contoh ditambah ke awan! 🔄', '#70D6FF');
-                } catch (err) {
-                    console.error(err);
-                    showToast('Gagal menambah data contoh.', '#EF476F');
-                }
-            } else {
-                state.eventName = DEFAULT_EVENT_NAME;
-                state.photos = JSON.parse(JSON.stringify(DEFAULT_PHOTOS));
-                state.currentSlide = 0;
-                renderAll();
-                showToast('Data demo dikembalikan! 🔄', '#70D6FF');
+        async function downloadSelectedPhotos() {
+            const ids = Array.from(state.selectedPhotos);
+            if (ids.length === 0) return;
+            showToast(`Memuat turun ${ids.length} gambar... ⬇️`, '#70D6FF');
+            for (const id of ids) {
+                await downloadSinglePhoto(id);
+                await new Promise(r => setTimeout(r, 250));
             }
+        }
+
+        // Popup Amaran Pengesahan Padam (Ganti confirm)
+        function openConfirmModal(title, message, onConfirm) {
+            pendingConfirmAction = onConfirm;
+            const titleEl = document.getElementById('confirm-modal-title');
+            const msgEl = document.getElementById('confirm-modal-message');
+            const modal = document.getElementById('confirm-modal');
+            if (titleEl) titleEl.innerText = title;
+            if (msgEl) msgEl.innerText = message;
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            pendingConfirmAction = null;
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        async function executeConfirmAction() {
+            const action = pendingConfirmAction;
+            closeConfirmModal();
+            if (typeof action === 'function') {
+                await action();
+            }
+        }
+
+        async function deletePhotoById(id) {
+            if (useFirebase) {
+                const photoDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'photos', id);
+                await deleteDoc(photoDocRef);
+            } else {
+                state.photos = state.photos.filter(p => p.id !== id);
+            }
+            state.selectedPhotos.delete(id);
+        }
+
+        function confirmDeleteSinglePhoto(id) {
+            const photo = state.photos.find(p => p.id === id);
+            const author = photo ? (photo.author || 'Tetamu') : 'ini';
+            openConfirmModal(
+                'AMARAN PADAM GAMBAR',
+                `Adakah anda pasti mahu memadam gambar daripada "${author}" secara kekal?`,
+                async () => {
+                    try {
+                        await deletePhotoById(id);
+                        if (!useFirebase) renderAll();
+                        showToast('Gambar telah dipadam! 🗑️', '#FFD166');
+                    } catch (err) {
+                        console.error(err);
+                        showToast('Gagal memadam gambar.', '#EF476F');
+                    }
+                }
+            );
+        }
+
+        function confirmDeleteSelectedPhotos() {
+            const ids = Array.from(state.selectedPhotos);
+            if (ids.length === 0) return;
+            openConfirmModal(
+                'AMARAN PADAM PUKAL',
+                `Adakah anda pasti mahu memadam ${ids.length} gambar yang dipilih secara kekal? Tindakan ini tidak boleh dibatalkan.`,
+                async () => {
+                    try {
+                        for (const id of ids) {
+                            await deletePhotoById(id);
+                        }
+                        if (!useFirebase) renderAll();
+                        showToast(`${ids.length} gambar berjaya dipadam! 🗑️`, '#FFD166');
+                    } catch (err) {
+                        console.error(err);
+                        showToast('Terdapat ralat semasa memadam gambar.', '#EF476F');
+                    }
+                }
+            );
         }
 
         function renderAdminGallery() {
             const grid = document.getElementById('admin-gallery-grid');
+            const countEl = document.getElementById('admin-photo-count');
+            if (countEl) countEl.innerText = state.photos.length;
+            updateSelectionUI();
+
+            if (!grid) return;
+
             if (state.photos.length === 0) {
-                grid.innerHTML = `<p class="text-sm text-gray-500 col-span-full text-center py-6">Tiada gambar dalam galeri.</p>`;
+                grid.className = 'grid grid-cols-1';
+                grid.innerHTML = `<p class="text-sm text-gray-500 text-center py-6">Tiada gambar dalam galeri.</p>`;
                 return;
             }
 
-            grid.innerHTML = state.photos.map(photo => `
-                <div class="pixel-card-sm p-3 flex flex-col justify-between bg-[#FFF8E7]">
-                    <div>
-                        <div class="aspect-square w-full border-2 border-[#1E1E2E] rounded overflow-hidden mb-2 bg-white">
-                            <img src="${photo.url}" class="w-full h-full object-cover">
+            if (state.adminGalleryView === 'detail') {
+                grid.className = 'flex flex-col gap-3';
+                grid.innerHTML = state.photos.map(photo => {
+                    const isChecked = state.selectedPhotos.has(photo.id) ? 'checked' : '';
+                    const sizeText = estimateImageSizeText(photo.url);
+                    const dimText = imageDimCache[photo.id] || 'Mengira...';
+                    return `
+                        <div class="pixel-card-sm p-3 bg-[#FFF8E7] flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" ${isChecked} onchange="togglePhotoSelection('${photo.id}', this.checked)" class="w-4 h-4 accent-[#1E1E2E] cursor-pointer">
+                                <div class="w-16 h-16 flex-shrink-0 border-2 border-[#1E1E2E] rounded overflow-hidden bg-white">
+                                    <img src="${photo.url}" onload="recordImageDimensions('${photo.id}', this)" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/eee/333?text=X'">
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0 space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs font-bold">${photo.author || 'Tetamu'}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 bg-white border border-[#1E1E2E] rounded font-bold">${photo.time || '-'}</span>
+                                </div>
+                                <p class="text-xs text-gray-700 truncate">${photo.caption || '-'}</p>
+                                <div class="flex flex-wrap gap-2 text-[10px] font-bold text-gray-600">
+                                    <span class="bg-[#70D6FF]/40 px-1.5 py-0.5 rounded border border-[#1E1E2E]">📐 Dimensi: <span id="dim-${photo.id}">${dimText}</span></span>
+                                    <span class="bg-[#FFD166]/60 px-1.5 py-0.5 rounded border border-[#1E1E2E]">💾 Saiz: ${sizeText}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 w-full sm:w-auto">
+                                <button onclick="downloadSinglePhoto('${photo.id}')" class="pixel-btn flex-1 sm:flex-none bg-[#70D6FF] px-3 py-1.5 text-xs">⬇️</button>
+                                <button onclick="confirmDeleteSinglePhoto('${photo.id}')" class="pixel-btn flex-1 sm:flex-none bg-[#EF476F] text-white px-3 py-1.5 text-xs">🗑️</button>
+                            </div>
                         </div>
-                        <p class="text-xs font-bold truncate">${photo.author}</p>
-                        <p class="text-[11px] text-gray-600 line-clamp-2 mb-3">${photo.caption}</p>
-                    </div>
-                    <button onclick="deletePhoto('${photo.id}')" class="pixel-btn w-full bg-[#EF476F] text-white py-1.5 text-xs">
-                        🗑️ PADAM
-                    </button>
-                </div>
-            `).join('');
+                    `;
+                }).join('');
+            } else {
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+                grid.innerHTML = state.photos.map(photo => {
+                    const isChecked = state.selectedPhotos.has(photo.id) ? 'checked' : '';
+                    const sizeText = estimateImageSizeText(photo.url);
+                    const dimText = imageDimCache[photo.id] || 'Mengira...';
+                    return `
+                        <div class="pixel-card-sm p-3 flex flex-col justify-between bg-[#FFF8E7] relative">
+                            <label class="absolute top-5 left-5 z-10 bg-white/90 p-1 border-2 border-[#1E1E2E] rounded cursor-pointer flex items-center">
+                                <input type="checkbox" ${isChecked} onchange="togglePhotoSelection('${photo.id}', this.checked)" class="w-4 h-4 accent-[#1E1E2E] cursor-pointer">
+                            </label>
+                            <div>
+                                <div class="aspect-square w-full border-2 border-[#1E1E2E] rounded overflow-hidden mb-2 bg-white">
+                                    <img src="${photo.url}" onload="recordImageDimensions('${photo.id}', this)" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x300/eee/333?text=Imej+Tiada'">
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-xs font-bold truncate">${photo.author || 'Tetamu'}</p>
+                                    <span class="text-[10px] font-bold text-gray-500">${photo.time || ''}</span>
+                                </div>
+                                <p class="text-[11px] text-gray-600 line-clamp-2 mb-2">${photo.caption || ''}</p>
+                                <div class="flex flex-wrap gap-1.5 text-[10px] font-bold mb-3">
+                                    <span class="bg-white px-1.5 py-0.5 rounded border border-[#1E1E2E]">📐 <span id="dim-${photo.id}">${dimText}</span></span>
+                                    <span class="bg-white px-1.5 py-0.5 rounded border border-[#1E1E2E]">💾 ${sizeText}</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="downloadSinglePhoto('${photo.id}')" class="pixel-btn flex-1 bg-[#70D6FF] py-1.5 text-xs">
+                                    ⬇️ MUAT TURUN
+                                </button>
+                                <button onclick="confirmDeleteSinglePhoto('${photo.id}')" class="pixel-btn flex-1 bg-[#EF476F] text-white py-1.5 text-xs">
+                                    🗑️ PADAM
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ==========================================
+        // LOGIK LAGU LATAR PIXABAY MUSIC
+        // ==========================================
+        function getSelectedBgmUrl() {
+            const select = document.getElementById('bgm-track-select');
+            const customInput = document.getElementById('bgm-custom-url');
+            if (!select) return state.bgmUrl;
+            if (select.value === 'custom') {
+                return customInput ? customInput.value.trim() : '';
+            }
+            return select.value;
+        }
+
+        function handleBgmTrackChange() {
+            const select = document.getElementById('bgm-track-select');
+            const customWrap = document.getElementById('bgm-custom-url-wrap');
+            if (!select || !customWrap) return;
+            if (select.value === 'custom') {
+                customWrap.classList.remove('hidden');
+            } else {
+                customWrap.classList.add('hidden');
+                state.bgmUrl = select.value;
+            }
+        }
+
+        function setBgmVolume(val) {
+            state.bgmVolume = Number(val);
+            const label = document.getElementById('bgm-volume-label');
+            const player = document.getElementById('bgm-player');
+            if (label) label.innerText = `${state.bgmVolume}%`;
+            if (player) player.volume = state.bgmVolume / 100;
+        }
+
+        async function saveBgmSettings() {
+            const url = getSelectedBgmUrl();
+            if (!url) {
+                showToast('Sila pilih lagu atau masukkan pautan MP3!', '#EF476F');
+                return;
+            }
+            state.bgmUrl = url;
+            if (useFirebase) {
+                try {
+                    const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'event');
+                    await setDoc(settingsDocRef, { bgmUrl: state.bgmUrl, bgmVolume: state.bgmVolume }, { merge: true });
+                    showToast('Tetapan lagu latar disimpan! 🎵', '#06D6A0');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Gagal menyimpan tetapan lagu.', '#EF476F');
+                }
+            } else {
+                showToast('Tetapan lagu latar disimpan (Mod Demo)! 🎵', '#06D6A0');
+            }
+        }
+
+        function updateBgmStatusBadge(text, bgColor) {
+            const badge = document.getElementById('bgm-status-badge');
+            if (!badge) return;
+            badge.innerText = text;
+            badge.style.backgroundColor = bgColor;
+        }
+
+        function updateSpeakerIndicator(isPlaying) {
+            const btn = document.getElementById('bgm-speaker-btn');
+            const iconWrap = document.getElementById('bgm-speaker-icon');
+            const dot = document.getElementById('bgm-speaker-dot');
+            if (!btn || !iconWrap) return;
+
+            if (isPlaying) {
+                btn.style.backgroundColor = '#06D6A0';
+                btn.title = 'Lagu Latar Dimainkan (Klik untuk matikan)';
+                btn.classList.add('speaker-playing');
+                if (dot) dot.classList.remove('hidden');
+                // Ikon Speaker Piksel Hidup (dengan gelombang bunyi)
+                iconWrap.innerHTML = `
+                    <svg viewBox="0 0 16 16" class="w-5 h-5 fill-current" shape-rendering="crispEdges">
+                        <path d="M1 6h3v4H1V6zm3-1h1v6H4V5zm1-1h1v8H5V4zm1-1h1v10H6V3zm3 3h1v4H9V6zm2-2h1v8h-1V4zm2-1h1v10h-1V3z"/>
+                    </svg>
+                `;
+            } else {
+                btn.style.backgroundColor = '#FFF8E7';
+                btn.title = 'Lagu Latar Dimatikan (Klik untuk hidupkan)';
+                btn.classList.remove('speaker-playing');
+                if (dot) dot.classList.add('hidden');
+                // Ikon Speaker Piksel Mati (dengan tanda X)
+                iconWrap.innerHTML = `
+                    <svg viewBox="0 0 16 16" class="w-5 h-5 fill-current" shape-rendering="crispEdges">
+                        <path d="M2 6h3v4H2V6zm3-1h1v6H5V5zm1-1h1v8H6V4zm1-1h1v10H7V3zm3 3h1v1h-1V6zm3 0h1v1h-1V6zm-2 1h2v2h-2V7zm-1 2h1v1h-1V9zm3 0h1v1h-1V9z"/>
+                    </svg>
+                `;
+            }
+        }
+
+        function toggleBgmQuick() {
+            const player = document.getElementById('bgm-player');
+            if (player && !player.paused && !player.ended) {
+                stopBgm();
+                showToast('Lagu latar dimatikan. 🔇', '#FFD166');
+            } else {
+                playBgm(false);
+            }
+        }
+
+        async function playBgm(isPreview = false) {
+            const url = getSelectedBgmUrl();
+            if (!url) {
+                showToast('Sila pilih lagu atau masukkan pautan MP3 Pixabay!', '#EF476F');
+                return;
+            }
+
+            const player = document.getElementById('bgm-player');
+            if (state.bgmPreviewTimer) {
+                clearTimeout(state.bgmPreviewTimer);
+                state.bgmPreviewTimer = null;
+            }
+
+            if (player.src !== url) {
+                player.src = url;
+            }
+            player.volume = state.bgmVolume / 100;
+            player.loop = !isPreview;
+
+            try {
+                if (isPreview) player.currentTime = 0;
+                await player.play();
+                updateSpeakerIndicator(true);
+                if (isPreview) {
+                    updateBgmStatusBadge('🎧 PREVIU 15s', '#70D6FF');
+                    showToast('Memainkan previu lagu 15 saat... 🎧', '#70D6FF');
+                    state.bgmPreviewTimer = setTimeout(() => {
+                        stopBgm();
+                        showToast('Previu lagu tamat.', '#FFD166');
+                    }, 15000);
+                } else {
+                    updateBgmStatusBadge('▶ SEDANG MAIN', '#06D6A0');
+                    showToast('Lagu latar majlis dimainkan! 🎵', '#06D6A0');
+                }
+            } catch (err) {
+                console.error('Ralat memainkan audio:', err);
+                updateSpeakerIndicator(false);
+                updateBgmStatusBadge('⚠️ RALAT AUDIO', '#EF476F');
+                showToast('Gagal memainkan pautan audio ini. Cuba lagu lain.', '#EF476F');
+            }
+        }
+
+        function stopBgm() {
+            const player = document.getElementById('bgm-player');
+            if (state.bgmPreviewTimer) {
+                clearTimeout(state.bgmPreviewTimer);
+                state.bgmPreviewTimer = null;
+            }
+            if (player) {
+                player.pause();
+                player.currentTime = 0;
+            }
+            updateSpeakerIndicator(false);
+            updateBgmStatusBadge('⏹ BERHENTI', '#FFF8E7');
         }
 
         // ==========================================
@@ -929,24 +1651,30 @@
         // ==========================================
         function generateQRCodes() {
             const targetUrl = window.location.href;
-            
-            document.getElementById('screen-qrcode').innerHTML = '';
-            new QRCode(document.getElementById('screen-qrcode'), {
-                text: targetUrl,
-                width: 150,
-                height: 150,
-                colorDark: "#1E1E2E",
-                colorLight: "#FFFFFF"
-            });
+            const screenQr = document.getElementById('screen-qrcode');
+            const adminQr = document.getElementById('admin-qrcode');
 
-            document.getElementById('admin-qrcode').innerHTML = '';
-            new QRCode(document.getElementById('admin-qrcode'), {
-                text: targetUrl,
-                width: 120,
-                height: 120,
-                colorDark: "#1E1E2E",
-                colorLight: "#FFFFFF"
-            });
+            if (screenQr) {
+                screenQr.innerHTML = '';
+                new QRCode(screenQr, {
+                    text: targetUrl,
+                    width: 150,
+                    height: 150,
+                    colorDark: "#1E1E2E",
+                    colorLight: "#FFFFFF"
+                });
+            }
+
+            if (adminQr) {
+                adminQr.innerHTML = '';
+                new QRCode(adminQr, {
+                    text: targetUrl,
+                    width: 120,
+                    height: 120,
+                    colorDark: "#1E1E2E",
+                    colorLight: "#FFFFFF"
+                });
+            }
         }
 
         function downloadQR() {
@@ -968,6 +1696,11 @@
         window.onload = function() {
             generateQRCodes();
             switchMode('guest');
+            updateSpeakerIndicator(false);
+            const player = document.getElementById('bgm-player');
+            if (player) {
+                player.addEventListener('ended', () => updateSpeakerIndicator(false));
+            }
             initFirebase();
         };
     </script>
