@@ -940,240 +940,195 @@
             </div>
 
             <!-- Modal Pratonton & Kostumasi Bingkai Sebelum Kongsi -->
-            <div id="preview-modal" class="hidden max-w-2xl mx-auto editorial-card p-5 sm:p-6 space-y-5">
-                <div class="flex items-center justify-between border-b theme-border pb-3">
-                    <div>
-                        <h3 class="font-editorial text-2xl font-semibold theme-text-primary">Kostumasi Bingkai Majlis</h3>
-                        <p class="text-xs theme-text-muted">Laras crop &amp; zoom, pilih filter VSCO, gaya bingkai, dan tulis ucapan ringkas</p>
+            <div id="preview-modal" class="hidden max-w-4xl mx-auto editorial-card p-3 sm:p-5 space-y-2.5 sm:space-y-3">
+                <div class="flex items-center justify-between border-b theme-border pb-2">
+                    <div class="min-w-0">
+                        <h3 class="font-editorial text-xl sm:text-2xl font-semibold theme-text-primary leading-tight truncate">Kostumasi Bingkai Majlis</h3>
+                        <p class="text-[10px] sm:text-xs theme-text-muted truncate">Seret, cubit (pinch) atau skrol pada gambar • Pilih filter &amp; bingkai</p>
                     </div>
-                    <button onclick="cancelPreview()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1 rounded-full bg-rose-50">Batal</button>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <button type="button" onclick="resetPhotoTransform()" class="text-[10px] sm:text-xs font-semibold theme-text-secondary px-2.5 py-1 rounded-full theme-bg-muted border theme-border">Reset</button>
+                        <button onclick="cancelPreview()" class="text-[10px] sm:text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-full bg-rose-50">Batal</button>
+                    </div>
                 </div>
 
-                <!-- Kanvas Pratonton Langsung (Sokong Seret & Zoom) -->
-                <div class="w-full theme-bg-muted border theme-border rounded-2xl p-3 flex flex-col items-center justify-center gap-2">
-                    <canvas id="frame-canvas" class="max-w-full max-h-[430px] rounded-xl shadow-md select-none"></canvas>
-                    <p class="text-[11px] theme-text-muted">💡 Seret gambar pada pratonton untuk laras kedudukan subjek</p>
-                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+                    <!-- Kanvas Pratonton Langsung (Seret, Pinch-to-Zoom & Mouse Wheel) -->
+                    <div class="lg:col-span-6 w-full theme-bg-muted border theme-border rounded-2xl p-2 flex flex-col items-center justify-center relative">
+                        <canvas id="frame-canvas" class="max-w-full max-h-[42vh] sm:max-h-[54vh] lg:max-h-[62vh] w-auto h-auto rounded-xl shadow-md select-none"></canvas>
+                        <span id="photo-zoom-label" class="mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/90 border theme-border theme-text-accent">100%</span>
+                    </div>
 
-                <!-- Kawalan Crop / Zoom / Unzoom & Posisi Subjek -->
-                <div class="theme-bg-muted border theme-border rounded-2xl p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <label for="photo-zoom-slider" class="text-xs font-semibold theme-text-primary flex items-center gap-1.5">
-                            <span>🔍</span> Laras Crop &amp; Zoom Subjek
-                        </label>
-                        <div class="flex items-center gap-2">
-                            <span id="photo-zoom-label" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border theme-border theme-text-accent">100%</span>
-                            <button type="button" onclick="resetPhotoTransform()" class="text-[11px] font-semibold theme-text-secondary hover:underline">Reset</button>
+                    <!-- Panel Kawalan Padat (Filter, Bingkai, Palet Warna & Teks) -->
+                    <div class="lg:col-span-6 space-y-2">
+                        <!-- Pilihan 8 Filter Warna Ala VSCO (+ Asal) -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between">
+                                <label class="block text-[11px] font-semibold theme-text-primary">Filter VSCO</label>
+                                <span id="active-filter-label" class="text-[10px] font-semibold theme-text-accent">Asal</span>
+                            </div>
+                            <div class="flex gap-1.5 overflow-x-auto pb-1">
+                                <button type="button" data-filter="original" onclick="selectPhotoFilter('original')" class="option-pill active-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-slate-100 to-slate-300 border border-slate-300 inline-flex items-center justify-center text-[8px] font-bold text-slate-700">0</span>
+                                    <span>Asal</span>
+                                </button>
+                                <button type="button" data-filter="a4" onclick="selectPhotoFilter('a4')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-amber-200 to-orange-400 border border-amber-300 inline-flex items-center justify-center text-[8px] font-bold text-amber-950">A4</span>
+                                    <span>Analog</span>
+                                </button>
+                                <button type="button" data-filter="c1" onclick="selectPhotoFilter('c1')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-sky-300 to-emerald-400 border border-sky-300 inline-flex items-center justify-center text-[8px] font-bold text-slate-900">C1</span>
+                                    <span>Vibrant</span>
+                                </button>
+                                <button type="button" data-filter="hb1" onclick="selectPhotoFilter('hb1')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-slate-500 to-cyan-700 border border-slate-500 inline-flex items-center justify-center text-[8px] font-bold text-white">HB1</span>
+                                    <span>Cool</span>
+                                </button>
+                                <button type="button" data-filter="m5" onclick="selectPhotoFilter('m5')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-stone-300 to-amber-700/70 border border-stone-400 inline-flex items-center justify-center text-[8px] font-bold text-stone-900">M5</span>
+                                    <span>Vintage</span>
+                                </button>
+                                <button type="button" data-filter="f2" onclick="selectPhotoFilter('f2')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-rose-100 to-teal-200 border border-teal-200 inline-flex items-center justify-center text-[8px] font-bold text-slate-800">F2</span>
+                                    <span>Mellow</span>
+                                </button>
+                                <button type="button" data-filter="g3" onclick="selectPhotoFilter('g3')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-rose-200 to-amber-200 border border-rose-300 inline-flex items-center justify-center text-[8px] font-bold text-rose-950">G3</span>
+                                    <span>Portrait</span>
+                                </button>
+                                <button type="button" data-filter="b5" onclick="selectPhotoFilter('b5')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-zinc-200 to-zinc-900 border border-zinc-600 inline-flex items-center justify-center text-[8px] font-bold text-white">B5</span>
+                                    <span>B&amp;W</span>
+                                </button>
+                                <button type="button" data-filter="kp1" onclick="selectPhotoFilter('kp1')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-yellow-200 to-amber-500 border border-yellow-400 inline-flex items-center justify-center text-[8px] font-bold text-amber-950">KP1</span>
+                                    <span>Kodak</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan 6 Gaya Bingkai (Baris Padat) -->
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-semibold theme-text-primary">Gaya Bingkai</label>
+                            <div class="flex gap-1.5 overflow-x-auto sm:grid sm:grid-cols-3 pb-1 sm:pb-0">
+                                <button type="button" data-frame="polaroid" onclick="selectFrameStyle('polaroid')" class="option-pill active-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">🖼️ Polaroid</button>
+                                <button type="button" data-frame="tiktok" onclick="selectFrameStyle('tiktok')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">🎵 TikTok</button>
+                                <button type="button" data-frame="ig" onclick="selectFrameStyle('ig')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">📸 Instagram</button>
+                                <button type="button" data-frame="editorial" onclick="selectFrameStyle('editorial')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">✨ Editorial</button>
+                                <button type="button" data-frame="film" onclick="selectFrameStyle('film')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">🎞️ Filem 35mm</button>
+                                <button type="button" data-frame="pixel" onclick="selectFrameStyle('pixel')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">📐 Minimalis</button>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan 5 Palet Warna Minimalis (Baris Padat) -->
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-semibold theme-text-primary">Palet Warna</label>
+                            <div class="grid grid-cols-5 gap-1.5">
+                                <button type="button" data-theme="putih" onclick="selectFrameTheme('putih')" class="option-pill active-pill py-1 px-1.5 text-[10px] font-semibold flex items-center justify-center gap-1">
+                                    <span class="w-3 h-3 rounded-full bg-white border border-slate-300 flex-shrink-0"></span>Putih
+                                </button>
+                                <button type="button" data-theme="krim" onclick="selectFrameTheme('krim')" class="option-pill py-1 px-1.5 text-[10px] font-semibold flex items-center justify-center gap-1">
+                                    <span class="w-3 h-3 rounded-full bg-[#FAF6EE] border border-amber-200 flex-shrink-0"></span>Krim
+                                </button>
+                                <button type="button" data-theme="arang" onclick="selectFrameTheme('arang')" class="option-pill py-1 px-1.5 text-[10px] font-semibold flex items-center justify-center gap-1">
+                                    <span class="w-3 h-3 rounded-full bg-[#1E293B] border border-slate-700 flex-shrink-0"></span>Arang
+                                </button>
+                                <button type="button" data-theme="sage" onclick="selectFrameTheme('sage')" class="option-pill py-1 px-1.5 text-[10px] font-semibold flex items-center justify-center gap-1">
+                                    <span class="w-3 h-3 rounded-full bg-[#EBF2EE] border border-emerald-200 flex-shrink-0"></span>Sage
+                                </button>
+                                <button type="button" data-theme="blush" onclick="selectFrameTheme('blush')" class="option-pill py-1 px-1.5 text-[10px] font-semibold flex items-center justify-center gap-1">
+                                    <span class="w-3 h-3 rounded-full bg-[#FDF2F4] border border-rose-200 flex-shrink-0"></span>Blush
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Maklumat Teks Bingkai (Padat) -->
+                        <div class="space-y-2 pt-0.5">
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" id="guest-name-input" oninput="renderFramedCanvas()" placeholder="Nama anda" class="ed-input w-full px-3 py-2 text-xs">
+                                <input type="text" id="guest-date-input" oninput="renderFramedCanvas()" placeholder="Tarikh majlis" class="ed-input w-full px-3 py-2 text-xs">
+                            </div>
+                            <input type="text" id="guest-caption-input" oninput="updatePreviewCaption(this.value)" placeholder="Ucapan ringkas..." class="ed-input w-full px-3 py-2 text-xs">
+                            <button onclick="publishPhoto()" class="ed-btn ed-btn-primary w-full py-2.5 text-xs sm:text-sm font-semibold">
+                                Kongsi ke Galeri
+                            </button>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5">
-                        <button type="button" onclick="stepPhotoZoom(-0.15)" class="ed-btn ed-btn-outline w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold" title="Unzoom (Kecilkan)">−</button>
-                        <input type="range" id="photo-zoom-slider" min="1" max="3" step="0.05" value="1" oninput="setPhotoZoom(this.value)" class="flex-1 cursor-pointer" style="accent-color: var(--accent-dark);">
-                        <button type="button" onclick="stepPhotoZoom(0.15)" class="ed-btn ed-btn-outline w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold" title="Zoom (Besarkan)">+</button>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                        <span class="text-[10px] theme-text-muted">Geser posisi crop:</span>
-                        <div class="flex items-center gap-1">
-                            <button type="button" onclick="nudgePhotoPan(-0.15, 0)" class="ed-btn ed-btn-outline px-2 py-1 text-[11px]" title="Geser Kiri">◀</button>
-                            <button type="button" onclick="nudgePhotoPan(0, -0.15)" class="ed-btn ed-btn-outline px-2 py-1 text-[11px]" title="Geser Atas">▲</button>
-                            <button type="button" onclick="nudgePhotoPan(0, 0.15)" class="ed-btn ed-btn-outline px-2 py-1 text-[11px]" title="Geser Bawah">▼</button>
-                            <button type="button" onclick="nudgePhotoPan(0.15, 0)" class="ed-btn ed-btn-outline px-2 py-1 text-[11px]" title="Geser Kanan">▶</button>
-                        </div>
-                    </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Pilihan 8 Filter Warna Ala VSCO (+ Asal) -->
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label class="block text-xs font-semibold theme-text-primary">Filter Warna Ala VSCO</label>
-                        <span id="active-filter-label" class="text-[11px] font-semibold theme-text-accent">Asal</span>
-                    </div>
-                    <div class="flex gap-2 overflow-x-auto pb-1.5">
-                        <button type="button" data-filter="original" onclick="selectPhotoFilter('original')" class="option-pill active-pill flex-shrink-0 py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
-                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-slate-100 to-slate-300 border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-700">0</span>
-                            <span>Asal</span>
-                        </button>
-                        <button type="button" data-filter="a4" onclick="selectPhotoFilter('a4')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
-                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-200 to-orange-400 border border-amber-300 flex items-center justify-center text-[10px] font-bold text-amber-950">A4</span>
-                            <span>Analog</span>
-                        </button>
-                        <button type="button" data-filter="c1" onclick="selectPhotoFilter('c1')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
-                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-300 to-emerald-400 border border-sky-300 flex items-center justify-center text-[10px] font-bold text-slate-900">C1</span>
-                            <span>Vibrant</span>
-                        </button>
-                        <button type="button" data-filter="hb1" onclick="selectPhotoFilter('hb1')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
-                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-slate-500 to-cyan-700 border border-slate-500 flex items-center justify-center text-[10px] font-bold text-white">HB1</span>
-                            <span>Cool</span>
-                        </button>
-                        <button type="button" data-filter="m5" onclick="selectPhotoFilter('m5')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
-                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-stone-300 to-amber-700/70 border border-stone-400 flex items-center justify-center text-[10px] font-bold text-stone-900">M5</span>
-                            <span>Vintage</span>
-                        </button>
-                        <button type="button" data-filter="f2" onclick="selectPhotoFilter('f2')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
-                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-100 to-teal-200 border border-teal-200 flex items-center justify-center text-[10px] font-bold text-slate-800">F2</span>
-                            <span>Mellow</span>
-                        </button>
-                        <button type="button" data-filter="g3" onclick="selectPhotoFilter('g3')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
-                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-200 to-amber-200 border border-rose-300 flex items-center justify-center text-[10px] font-bold text-rose-950">G3</span>
-                            <span>Portrait</span>
-                        </button>
-                        <button type="button" data-filter="b5" onclick="selectPhotoFilter('b5')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
-                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-zinc-200 to-zinc-900 border border-zinc-600 flex items-center justify-center text-[10px] font-bold text-white">B5</span>
-                            <span>B&amp;W</span>
-                        </button>
-                        <button type="button" data-filter="kp1" onclick="selectPhotoFilter('kp1')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[11px] font-semibold flex flex-col items-center gap-1 min-w-[68px]">
-                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-yellow-200 to-amber-500 border border-yellow-400 flex items-center justify-center text-[10px] font-bold text-amber-950">KP1</span>
-                            <span>Kodak</span>
-                        </button>
-                    </div>
+        <!-- ========================================== -->
+        <!-- 2. MOD GALERI TETAMU                       -->
+        <!-- ========================================== -->
+        <section id="view-gallery" class="hidden w-full space-y-5">
+            <div class="editorial-card px-5 sm:px-7 py-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <p class="text-[11px] font-medium theme-text-accent">Suapan Langsung</p>
+                    <h2 id="gallery-event-title" class="font-editorial text-2xl sm:text-3xl font-semibold theme-text-primary leading-tight">Walimatulurus Ali &amp; Siti</h2>
                 </div>
-
-                <!-- Pilihan 6 Gaya Bingkai -->
-                <div class="space-y-2">
-                    <label class="block text-xs font-semibold theme-text-primary">Gaya Bingkai</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" data-frame="polaroid" onclick="selectFrameStyle('polaroid')" class="option-pill active-pill py-2 px-2 text-xs font-semibold">🖼️ Polaroid</button>
-                        <button type="button" data-frame="tiktok" onclick="selectFrameStyle('tiktok')" class="option-pill py-2 px-2 text-xs font-semibold">🎵 TikTok</button>
-                        <button type="button" data-frame="ig" onclick="selectFrameStyle('ig')" class="option-pill py-2 px-2 text-xs font-semibold">📸 Instagram</button>
-                        <button type="button" data-frame="editorial" onclick="selectFrameStyle('editorial')" class="option-pill py-2 px-2 text-xs font-semibold">✨ Editorial</button>
-                        <button type="button" data-frame="film" onclick="selectFrameStyle('film')" class="option-pill py-2 px-2 text-xs font-semibold">🎞️ Filem 35mm</button>
-                        <button type="button" data-frame="pixel" onclick="selectFrameStyle('pixel')" class="option-pill py-2 px-2 text-xs font-semibold">📐 Minimalis</button>
-                    </div>
-                </div>
-
-                <!-- Pilihan 5 Palet Warna Minimalis -->
-                <div class="space-y-2">
-                    <label class="block text-xs font-semibold theme-text-primary">Palet Warna Bingkai</label>
-                    <div class="grid grid-cols-5 gap-2">
-                        <button type="button" data-theme="putih" onclick="selectFrameTheme('putih')" class="option-pill active-pill py-1.5 px-1 text-[11px] font-semibold flex flex-col items-center gap-1">
-                            <span class="w-4 h-4 rounded-full bg-white border border-slate-300"></span>Putih
-                        </button>
-                        <button type="button" data-theme="krim" onclick="selectFrameTheme('krim')" class="option-pill py-1.5 px-1 text-[11px] font-semibold flex flex-col items-center gap-1">
-                            <span class="w-4 h-4 rounded-full bg-[#FAF6EE] border border-amber-200"></span>Krim
-                        </button>
-                        <button type="button" data-theme="arang" onclick="selectFrameTheme('arang')" class="option-pill py-1.5 px-1 text-[11px] font-semibold flex flex-col items-center gap-1">
-                            <span class="w-4 h-4 rounded-full bg-[#1E293B] border border-slate-700"></span>Arang
-                        </button>
-                        <button type="button" data-theme="sage" onclick="selectFrameTheme('sage')" class="option-pill py-1.5 px-1 text-[11px] font-semibold flex flex-col items-center gap-1">
-                            <span class="w-4 h-4 rounded-full bg-[#EBF2EE] border border-emerald-200"></span>Sage
-                        </button>
-                        <button type="button" data-theme="blush" onclick="selectFrameTheme('blush')" class="option-pill py-1.5 px-1 text-[11px] font-semibold flex flex-col items-center gap-1">
-                            <span class="w-4 h-4 rounded-full bg-[#FDF2F4] border border-rose-200"></span>Blush
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Maklumat Teks Bingkai -->
-                <div class="space-y-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-medium theme-text-secondary mb-1">Nama Anda</label>
-                            <input type="text" id="guest-name-input" oninput="renderFramedCanvas()" placeholder="Cth: Sepupu Ali" class="ed-input w-full px-3.5 py-2 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium theme-text-secondary mb-1">Tarikh Majlis</label>
-                            <input type="text" id="guest-date-input" oninput="renderFramedCanvas()" placeholder="Cth: 18 Dis 2026" class="ed-input w-full px-3.5 py-2 text-sm">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium theme-text-secondary mb-1">Ucapan Ringkas</label>
-                        <input type="text" id="guest-caption-input" oninput="updatePreviewCaption(this.value)" placeholder="Tahniah! Semoga kekal hingga jannah ✨" class="ed-input w-full px-3.5 py-2 text-sm">
-                    </div>
-                    <button onclick="publishPhoto()" class="ed-btn ed-btn-primary w-full py-3.5 text-sm font-semibold">
-                        Kongsi ke Galeri
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full theme-bg-soft border">
+                        <span id="gallery-photo-count">0</span> Gambar
+                    </span>
+                    <button onclick="switchMode('guest')" class="ed-btn ed-btn-primary px-3.5 py-2 text-xs">
+                        + Kongsi Gambar
                     </button>
                 </div>
             </div>
-        </section>
 
-        <!-- ========================================== -->
-        <!-- 2. MOD GALERI (TAB BAHARU KHUSUS FEED)     -->
-        <!-- ========================================== -->
-        <section id="view-gallery" class="hidden w-full space-y-6">
-            <div class="editorial-card px-5 sm:px-7 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="text-center sm:text-left">
-                    <p class="text-xs font-medium theme-text-accent">Koleksi Kenangan Tetamu</p>
-                    <h2 class="font-editorial text-2xl sm:text-3xl font-semibold theme-text-primary leading-tight">
-                        Galeri <span id="gallery-event-title">Walimatulurus Ali &amp; Siti</span>
-                    </h2>
-                    <p class="text-xs theme-text-muted mt-0.5"><span id="gallery-photo-count">0</span> gambar dikongsi secara masa nyata</p>
-                </div>
-                <button onclick="switchMode('guest')" class="ed-btn ed-btn-primary px-5 py-2.5 text-xs sm:text-sm whitespace-nowrap">
-                    + Kongsi Gambar Anda
-                </button>
-            </div>
-
-            <div id="guest-feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                <!-- Kad gambar dijana secara dinamik -->
+            <div id="guest-feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Dijana secara dinamik -->
             </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- 3. MOD LAYAR SKRIN (NISBAH SKRIN LEBAR TV) -->
+        <!-- 3. MOD LAYAR TV (MOZEK & SOROTAN 2 GAMBAR) -->
         <!-- ========================================== -->
-        <section id="view-screen" class="hidden w-full">
-            <!-- Kanvas Skrin Lebar TV 16:9 -->
-            <div id="tv-screen-container" class="relative w-full aspect-video min-h-[540px] bg-[#141714] rounded-3xl border border-white/10 shadow-2xl overflow-hidden flex flex-col justify-between">
-
-                <!-- Corak Cahaya Latar Halus TV -->
-                <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(ellipse at top, rgba(154, 184, 137, 0.16), transparent 55%), radial-gradient(ellipse at bottom right, rgba(255, 255, 255, 0.06), transparent 50%);"></div>
-
-                <!-- Bar Kawalan Halus di Atas -->
-                <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-5 py-3 bg-black/45 backdrop-blur-md border-b border-white/10">
-                    <div class="flex items-center gap-2">
-                        <span id="screen-mode-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/15 text-[11px] font-medium">
-                            ▦ Mozek Langsung
-                        </span>
-                        <span id="screen-slide-indicator" class="text-xs font-medium text-white/60">0 gambar</span>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <button onclick="prevSlide()" class="ed-btn px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-white border-white/10 text-xs" title="Gambar Sebelum">◀</button>
-                        <button onclick="toggleAutoPlay()" id="btn-autoplay" class="ed-btn ed-btn-primary px-3 py-1.5 text-xs">⏸ Auto</button>
-                        <button onclick="nextSlide()" class="ed-btn px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-white border-white/10 text-xs" title="Gambar Seterusnya">▶</button>
-                        <button onclick="showMosaicNow()" class="ed-btn px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white border-white/10 text-xs">▦ Mozek</button>
-                        <button onclick="triggerRandomSpotlight()" class="ed-btn px-3 py-1.5 bg-white/20 hover:bg-white/30 text-white border-white/15 text-xs">🎲 Rawak (6s)</button>
-                        <button onclick="toggleTVFullscreen()" id="btn-tv-fullscreen" class="ed-btn px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white border-white/15 text-xs">⛶ Skrin Penuh</button>
-                    </div>
+        <section id="view-screen" class="hidden w-full space-y-4">
+            <div class="editorial-card px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="screen-mode-badge" class="text-[11px] font-semibold px-3 py-1 rounded-full theme-bg-soft border whitespace-nowrap">
+                        ▦ Mozek Thumbnail (10s)
+                    </span>
+                    <span id="screen-slide-indicator" class="text-xs theme-text-muted truncate">
+                        <span id="screen-photo-count">0</span> gambar
+                    </span>
                 </div>
 
-                <!-- Pentas Utama TV (Mozek Tile Thumb + Tindihan Vignette Overlay Flip Kertas) -->
-                <div id="screen-stage" class="relative z-10 flex-1 w-full min-h-0 flex items-center justify-center p-3 sm:p-5 overflow-hidden">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button onclick="prevSlide()" class="ed-btn ed-btn-outline px-2.5 py-1.5 text-xs" title="Sebelum">◀</button>
+                    <button onclick="toggleAutoPlay()" id="btn-autoplay" class="ed-btn ed-btn-soft px-3 py-1.5 text-xs">⏸ Auto</button>
+                    <button onclick="nextSlide()" class="ed-btn ed-btn-outline px-2.5 py-1.5 text-xs" title="Seterusnya">▶</button>
+                    <button onclick="showMosaicNow()" class="ed-btn ed-btn-outline px-3 py-1.5 text-xs">▦ Mozek</button>
+                    <button onclick="triggerRandomSpotlight()" class="ed-btn ed-btn-soft px-3 py-1.5 text-xs">🎲 Rawak</button>
+                    <button onclick="toggleTVFullscreen()" id="btn-tv-fullscreen" class="ed-btn ed-btn-primary px-3 py-1.5 text-xs">⛶ Skrin Penuh</button>
+                </div>
+            </div>
+
+            <div id="tv-screen-container" class="relative w-full aspect-video max-h-[72vh] mx-auto rounded-3xl overflow-hidden bg-[#0B0D0B] border border-white/10 shadow-2xl flex flex-col justify-between p-4 sm:p-6 text-white">
+                <div class="flex items-center justify-between gap-3 z-20 pointer-events-none">
+                    <div class="bg-black/55 backdrop-blur-md border border-white/15 rounded-full px-3.5 py-1">
+                        <p id="screen-event-title" class="font-editorial text-base sm:text-xl font-semibold text-white leading-tight">Walimatulurus Ali &amp; Siti</p>
+                    </div>
+                    <span id="screen-hashtag-badge" class="bg-black/55 backdrop-blur-md border border-white/15 rounded-full px-3 py-1 text-[11px] font-semibold text-[#B8D4A8]">#BingkaiMajlis</span>
+                </div>
+
+                <div id="screen-stage" class="relative flex-1 min-h-0 w-full my-3 flex items-center justify-center">
                     <!-- Dijana secara dinamik -->
                 </div>
 
-                <!-- Footer TV: Butiran Majlis (Bawah Kiri) & Kod QR (Bawah Kanan - Latar Gelap Kontra) -->
-                <div class="relative z-20 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 px-5 sm:px-6 py-4 bg-gradient-to-t from-black via-black/85 to-transparent border-t border-white/10">
+                <div class="flex items-end justify-between gap-3 z-20">
+                    <div id="screen-mini-strip" class="flex items-center gap-1.5 overflow-x-auto max-w-[65%] py-0.5"></div>
 
-                    <!-- Footer Kiri: Butiran Majlis & Strip Mini -->
-                    <div class="flex-1 min-w-0 space-y-2">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-medium text-[11px] rounded-full">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> SIARAN LANGSUNG
-                            </span>
-                            <span class="bg-white/10 text-white/85 px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-white/10">
-                                📸 <span id="screen-photo-count">0</span> Gambar
-                            </span>
-                            <span id="screen-hashtag-badge" class="text-[11px] font-medium text-[#B8D4A8]">
-                                #BingkaiMajlis
-                            </span>
+                    <div class="bg-[#111411]/95 backdrop-blur-md border border-white/20 rounded-2xl p-2 flex items-center gap-2.5 shadow-xl flex-shrink-0">
+                        <div class="w-[82px] h-[82px] bg-white rounded-xl p-1 flex items-center justify-center overflow-hidden">
+                            <div id="screen-qrcode" class="flex items-center justify-center"></div>
                         </div>
-                        <h2 id="screen-event-title" class="font-editorial text-2xl sm:text-4xl font-semibold text-white tracking-tight truncate">
-                            Walimatulurus Ali &amp; Siti
-                        </h2>
-                        <div id="screen-mini-strip" class="flex items-center gap-1.5 overflow-x-auto pt-1 max-w-2xl">
-                            <!-- Thumbnail kecil -->
-                        </div>
-                    </div>
-
-                    <!-- Bawah Kanan: Kod QR Imbas & Kongsi (Kotak Gelap, Tulisan Kontra, Imej QR Kekal Asal) -->
-                    <div class="flex items-center gap-3 bg-[#111411]/95 backdrop-blur-md p-2.5 pr-3.5 rounded-2xl shadow-2xl border border-white/15 flex-shrink-0 self-end">
-                        <div class="w-[88px] h-[88px] sm:w-[96px] sm:h-[96px] bg-white rounded-xl border border-white/20 flex items-center justify-center overflow-hidden p-1 shadow-inner">
-                            <div id="screen-qrcode" class="flex items-center justify-center w-full h-full"></div>
-                        </div>
-                        <div class="text-left max-w-[120px]">
-                            <p class="font-editorial text-base font-bold text-white leading-tight">Imbas &amp; Kongsi</p>
-                            <p class="text-[10px] text-white/75 leading-snug mt-1">Guna kamera telefon untuk kongsi gambar ke skrin TV ini.</p>
+                        <div class="pr-2 text-left">
+                            <p class="text-[10px] uppercase tracking-wider text-[#B8D4A8] font-semibold">Imbas &amp; Kongsi</p>
+                            <p class="text-xs font-semibold text-white leading-tight mt-0.5">Muat naik foto</p>
+                            <p class="text-[10px] text-white/65">ke layar majlis</p>
                         </div>
                     </div>
                 </div>
@@ -1341,7 +1296,58 @@
                 </div>
             </div>
 
-            <!-- Baris 2: Kata Laluan Admin & Lagu Latar Pixabay -->
+            <!-- Baris 2: Peraturan Pengguna (Kawalan Filter VSCO & Gaya Bingkai) -->
+            <div class="editorial-card p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b theme-border pb-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl theme-bg-soft border flex items-center justify-center">🛡️</span>
+                        <div>
+                            <p class="text-[11px] font-medium theme-text-accent">Peraturan Editor Pelawat</p>
+                            <h2 class="font-editorial text-2xl font-semibold theme-text-primary leading-tight">Kawalan Filter &amp; Bingkai Pengguna</h2>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="setAllRulesEnabled(true)" class="ed-btn ed-btn-soft px-3 py-1.5 text-xs">
+                            ✓ Benarkan Semua
+                        </button>
+                        <button type="button" onclick="setAllRulesEnabled(false)" class="ed-btn ed-btn-outline px-3 py-1.5 text-xs">
+                            Reset Lalai
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Sekatan Filter VSCO -->
+                    <div class="theme-bg-muted border theme-border rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xs font-bold theme-text-primary">Filter Warna Ala VSCO Dibenarkan</h3>
+                                <p class="text-[11px] theme-text-muted">Sekurang-kurangnya 1 filter mesti kekal aktif (Asal sentiasa tersedia).</p>
+                            </div>
+                            <span id="rule-filter-count" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border theme-border theme-text-accent">9 / 9</span>
+                        </div>
+                        <div id="admin-rule-filters" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <!-- Dijana secara dinamik -->
+                        </div>
+                    </div>
+
+                    <!-- Sekatan Gaya Bingkai -->
+                    <div class="theme-bg-muted border theme-border rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xs font-bold theme-text-primary">Gaya Bingkai Dibenarkan</h3>
+                                <p class="text-[11px] theme-text-muted">Pilih bingkai yang boleh digunakan oleh tetamu di editor.</p>
+                            </div>
+                            <span id="rule-frame-count" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border theme-border theme-text-accent">6 / 6</span>
+                        </div>
+                        <div id="admin-rule-frames" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <!-- Dijana secara dinamik -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 3: Kata Laluan Admin & Lagu Latar Pixabay -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
                 <!-- Keselamatan & Kata Laluan Admin -->
@@ -1419,7 +1425,7 @@
                 </div>
             </div>
 
-            <!-- Baris 3: Pengurusan Galeri (Grid/Detail, Dimensi, Saiz, Checkbox, Muat Turun & Padam) -->
+            <!-- Baris 4: Pengurusan Galeri (Grid/Detail, Dimensi, Saiz, Checkbox, Muat Turun & Padam) -->
             <div class="editorial-card p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b theme-border pb-4">
                     <div>
@@ -1467,7 +1473,7 @@
     <footer class="mt-8 border-t theme-border py-4 px-4 text-center text-xs font-medium theme-text-secondary" style="background: var(--header-bg);">
         <div class="w-full max-w-screen-2xl mx-auto flex flex-wrap items-center justify-center gap-2">
             <span id="footer-custom-text" class="hidden"></span>
-            <span id="app-version-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background-color: var(--accent-dark);">v4.4</span>
+            <span id="app-version-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background-color: var(--accent-dark);">v4.5</span>
         </div>
     </footer>
 
@@ -1492,7 +1498,7 @@
         // ==========================================
         // DATA & KEADAAN (STATE) APLIKASI
         // ==========================================
-        const APP_VERSION = 'v4.4';
+        const APP_VERSION = 'v4.5';
         const DEFAULT_APP_TITLE = "Bingkai Majlis";
         const DEFAULT_EVENT_NAME = "Walimatulurus Ali & Siti";
         const DEFAULT_BGM_URL = "https://cdn.pixabay.com/download/audio/2021/11/23/audio_64b2dd1bce.mp3";
@@ -1531,6 +1537,15 @@
             blush: { bg: '#FDF2F4', text: '#3F1D2B', sub: '#8C5B6E', border: '#F5D5DC', accent: '#E11D48' }
         };
 
+        const FRAME_STYLE_META = {
+            polaroid: { label: 'Polaroid', icon: '🖼️' },
+            tiktok:   { label: 'TikTok', icon: '🎵' },
+            ig:       { label: 'Instagram', icon: '📸' },
+            editorial:{ label: 'Editorial', icon: '✨' },
+            film:     { label: 'Filem 35mm', icon: '🎞️' },
+            pixel:    { label: 'Minimalis', icon: '📐' }
+        };
+
         // 8 Filter Warna Ala VSCO (+ Asal)
         const PHOTO_FILTERS = {
             original: { label: 'Asal', css: 'none', tint: null },
@@ -1544,6 +1559,9 @@
             kp1:      { label: 'KP1 Kodak', css: 'contrast(1.08) saturate(1.12) sepia(0.22) brightness(1.02)', tint: 'rgba(234, 179, 8, 0.09)' }
         };
 
+        const ALL_FILTER_KEYS = Object.keys(PHOTO_FILTERS);
+        const ALL_FRAME_KEYS = Object.keys(FRAME_STYLE_META);
+
         let state = {
             mode: 'guest',
             appTitle: DEFAULT_APP_TITLE,
@@ -1551,6 +1569,8 @@
             footerText: '',
             uiTheme: 'modern',
             heroCoverUrl: '',
+            allowedFilters: [...ALL_FILTER_KEYS],
+            allowedFrames: [...ALL_FRAME_KEYS],
             photos: [...DEFAULT_PHOTOS],
             tempImage: null,
             rawImageObj: null,
@@ -1586,8 +1606,7 @@
             adminDirty: false,
             pendingClearPassword: false,
             pendingLeaveAction: null,
-            adminSavedSnapshot: null,
-            lightboxPhotoId: null
+            adminSavedSnapshot: null
         };
 
         // Dedahkan fungsi ke skop global untuk atribut onclick di HTML
@@ -1612,6 +1631,9 @@
         window.selectFrameTheme = selectFrameTheme;
         window.selectPhotoFilter = selectPhotoFilter;
         window.renderFramedCanvas = renderFramedCanvas;
+        window.toggleAllowedFilter = toggleAllowedFilter;
+        window.toggleAllowedFrame = toggleAllowedFrame;
+        window.setAllRulesEnabled = setAllRulesEnabled;
         window.nextSlide = nextSlide;
         window.prevSlide = prevSlide;
         window.jumpToSlide = jumpToSlide;
@@ -1822,10 +1844,18 @@
                             state.customQrUrl = data.customQrUrl;
                             renderQRCodes();
                         }
+                        if (Array.isArray(data.allowedFilters) && data.allowedFilters.length > 0) {
+                            state.allowedFilters = data.allowedFilters.filter(k => PHOTO_FILTERS[k]);
+                            if (!state.allowedFilters.includes('original')) state.allowedFilters.unshift('original');
+                        }
+                        if (Array.isArray(data.allowedFrames) && data.allowedFrames.length > 0) {
+                            state.allowedFrames = data.allowedFrames.filter(k => FRAME_STYLE_META[k]);
+                        }
                         if (!state.adminDirty) {
                             captureAdminSnapshot();
                         }
                         syncEventNameUI();
+                        applyEditorRulesToUI();
                     }
                 }, (error) => {
                     console.warn("Akses tetapan Firestore ditolak:", error.message);
@@ -2044,7 +2074,9 @@
                 customQrUrl: state.customQrUrl,
                 adminPassword: state.adminPassword,
                 bgmUrl: state.bgmUrl,
-                bgmVolume: state.bgmVolume
+                bgmVolume: state.bgmVolume,
+                allowedFilters: [...state.allowedFilters],
+                allowedFrames: [...state.allowedFrames]
             };
             clearAdminDirty();
         }
@@ -2060,6 +2092,8 @@
             state.adminPassword = snap.adminPassword;
             state.bgmUrl = snap.bgmUrl;
             state.bgmVolume = snap.bgmVolume;
+            state.allowedFilters = [...(snap.allowedFilters || ALL_FILTER_KEYS)];
+            state.allowedFrames = [...(snap.allowedFrames || ALL_FRAME_KEYS)];
 
             applyUITheme(snap.uiTheme);
             clearAdminDirty();
@@ -2072,6 +2106,7 @@
             renderQRCodes();
             updateAdminPasswordUI();
             syncBgmUI();
+            applyEditorRulesToUI();
         }
 
         function openUnsavedAdminModal(actionAfterLeave) {
@@ -2136,7 +2171,9 @@
                 customQrUrl: state.customQrUrl || '',
                 adminPassword: state.adminPassword || '',
                 bgmUrl: state.bgmUrl,
-                bgmVolume: state.bgmVolume
+                bgmVolume: state.bgmVolume,
+                allowedFilters: [...state.allowedFilters],
+                allowedFrames: [...state.allowedFrames]
             };
 
             if (useFirebase && fsMod) {
@@ -2161,7 +2198,129 @@
             syncHeroCoverUI();
             renderQRCodes();
             syncBgmUI();
+            applyEditorRulesToUI();
             return true;
+        }
+
+        // ==========================================
+        // PERATURAN PENGGUNA: KAWALAN FILTER & BINGKAI
+        // ==========================================
+        function renderAdminRuleControls() {
+            const filtersWrap = document.getElementById('admin-rule-filters');
+            const framesWrap = document.getElementById('admin-rule-frames');
+            const filterCountEl = document.getElementById('rule-filter-count');
+            const frameCountEl = document.getElementById('rule-frame-count');
+
+            if (filtersWrap) {
+                filtersWrap.innerHTML = ALL_FILTER_KEYS.map(key => {
+                    const meta = PHOTO_FILTERS[key];
+                    const checked = state.allowedFilters.includes(key) ? 'checked' : '';
+                    const isOrig = key === 'original';
+                    return `
+                        <label class="flex items-center gap-2 bg-white border theme-border rounded-xl px-2.5 py-2 cursor-pointer select-none ${isOrig ? 'opacity-80' : ''}">
+                            <input type="checkbox" ${checked} ${isOrig ? 'disabled' : ''} onchange="toggleAllowedFilter('${key}', this.checked)" class="ed-checkbox">
+                            <span class="text-[11px] font-semibold theme-text-primary truncate">${meta.label}</span>
+                        </label>
+                    `;
+                }).join('');
+            }
+
+            if (framesWrap) {
+                framesWrap.innerHTML = ALL_FRAME_KEYS.map(key => {
+                    const meta = FRAME_STYLE_META[key];
+                    const checked = state.allowedFrames.includes(key) ? 'checked' : '';
+                    return `
+                        <label class="flex items-center gap-2 bg-white border theme-border rounded-xl px-2.5 py-2 cursor-pointer select-none">
+                            <input type="checkbox" ${checked} onchange="toggleAllowedFrame('${key}', this.checked)" class="ed-checkbox">
+                            <span class="text-[11px] font-semibold theme-text-primary truncate">${meta.icon} ${meta.label}</span>
+                        </label>
+                    `;
+                }).join('');
+            }
+
+            if (filterCountEl) filterCountEl.innerText = `${state.allowedFilters.length} / ${ALL_FILTER_KEYS.length}`;
+            if (frameCountEl) frameCountEl.innerText = `${state.allowedFrames.length} / ${ALL_FRAME_KEYS.length}`;
+        }
+
+        function toggleAllowedFilter(key, isAllowed) {
+            if (key === 'original') return;
+            if (isAllowed) {
+                if (!state.allowedFilters.includes(key)) state.allowedFilters.push(key);
+            } else {
+                if (state.allowedFilters.length <= 1) {
+                    showToast('Sekurang-kurangnya 1 filter mesti dibenarkan.', '#D97706');
+                    renderAdminRuleControls();
+                    return;
+                }
+                state.allowedFilters = state.allowedFilters.filter(k => k !== key);
+            }
+            markAdminDirty();
+            applyEditorRulesToUI();
+        }
+
+        function toggleAllowedFrame(key, isAllowed) {
+            if (isAllowed) {
+                if (!state.allowedFrames.includes(key)) state.allowedFrames.push(key);
+            } else {
+                if (state.allowedFrames.length <= 1) {
+                    showToast('Sekurang-kurangnya 1 gaya bingkai mesti dibenarkan.', '#D97706');
+                    renderAdminRuleControls();
+                    return;
+                }
+                state.allowedFrames = state.allowedFrames.filter(k => k !== key);
+            }
+            markAdminDirty();
+            applyEditorRulesToUI();
+        }
+
+        function setAllRulesEnabled(enableAll) {
+            state.allowedFilters = enableAll ? [...ALL_FILTER_KEYS] : ['original', 'a4', 'f2', 'b5'];
+            state.allowedFrames = enableAll ? [...ALL_FRAME_KEYS] : ['polaroid', 'editorial', 'pixel'];
+            markAdminDirty();
+            applyEditorRulesToUI();
+            showToast(enableAll ? 'Semua filter & bingkai dibenarkan.' : 'Peraturan lalai ditetapkan.', '#4B6043');
+        }
+
+        function applyEditorRulesToUI() {
+            renderAdminRuleControls();
+
+            document.querySelectorAll('[data-filter]').forEach(btn => {
+                const key = btn.dataset.filter;
+                const allowed = state.allowedFilters.includes(key);
+                btn.classList.toggle('hidden', !allowed);
+            });
+
+            document.querySelectorAll('[data-frame]').forEach(btn => {
+                const key = btn.dataset.frame;
+                const allowed = state.allowedFrames.includes(key);
+                btn.classList.toggle('hidden', !allowed);
+            });
+
+            let needsRender = false;
+            if (!state.allowedFilters.includes(state.selectedPhotoFilter)) {
+                state.selectedPhotoFilter = state.allowedFilters[0] || 'original';
+                needsRender = true;
+            }
+            if (!state.allowedFrames.includes(state.selectedFrameStyle)) {
+                state.selectedFrameStyle = state.allowedFrames[0] || 'polaroid';
+                needsRender = true;
+            }
+
+            document.querySelectorAll('[data-filter]').forEach(btn => {
+                btn.classList.toggle('active-pill', btn.dataset.filter === state.selectedPhotoFilter);
+            });
+            document.querySelectorAll('[data-frame]').forEach(btn => {
+                btn.classList.toggle('active-pill', btn.dataset.frame === state.selectedFrameStyle);
+            });
+
+            const labelEl = document.getElementById('active-filter-label');
+            if (labelEl && PHOTO_FILTERS[state.selectedPhotoFilter]) {
+                labelEl.innerText = PHOTO_FILTERS[state.selectedPhotoFilter].label;
+            }
+
+            if (needsRender && state.rawImageObj) {
+                renderFramedCanvas();
+            }
         }
 
         // ==========================================
@@ -2475,7 +2634,7 @@
                 const modal = document.getElementById('preview-modal');
                 modal.classList.remove('hidden');
                 renderFramedCanvas();
-                modal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                modal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             };
             img.src = dataUrl;
         }
@@ -2510,9 +2669,7 @@
 
         function setPhotoZoom(val) {
             state.photoZoom = Math.min(3, Math.max(1, parseFloat(val) || 1));
-            const slider = document.getElementById('photo-zoom-slider');
             const label = document.getElementById('photo-zoom-label');
-            if (slider) slider.value = state.photoZoom.toFixed(2);
             if (label) label.innerText = `${Math.round(state.photoZoom * 100)}%`;
             renderFramedCanvas();
         }
@@ -2531,9 +2688,7 @@
             state.photoZoom = 1;
             state.photoPanX = 0;
             state.photoPanY = 0;
-            const slider = document.getElementById('photo-zoom-slider');
             const label = document.getElementById('photo-zoom-label');
-            if (slider) slider.value = '1';
             if (label) label.innerText = '100%';
             renderFramedCanvas();
         }
@@ -2597,6 +2752,10 @@
         }
 
         function selectFrameStyle(style) {
+            if (!state.allowedFrames.includes(style)) {
+                showToast('Gaya bingkai ini dihadkan oleh Admin.', '#D97706');
+                return;
+            }
             state.selectedFrameStyle = style;
             document.querySelectorAll('[data-frame]').forEach(btn => {
                 btn.classList.toggle('active-pill', btn.dataset.frame === style);
@@ -2613,7 +2772,10 @@
         }
 
         function selectPhotoFilter(filterKey, shouldRender = true) {
-            state.selectedPhotoFilter = PHOTO_FILTERS[filterKey] ? filterKey : 'original';
+            const safeKey = state.allowedFilters.includes(filterKey)
+                ? filterKey
+                : (state.allowedFilters[0] || 'original');
+            state.selectedPhotoFilter = PHOTO_FILTERS[safeKey] ? safeKey : 'original';
             document.querySelectorAll('[data-filter]').forEach(btn => {
                 btn.classList.toggle('active-pill', btn.dataset.filter === state.selectedPhotoFilter);
             });
@@ -3612,6 +3774,8 @@
             const badgeEl = document.getElementById('qr-source-badge');
             const delBtn = document.getElementById('btn-delete-custom-qr');
 
+            if (!screenEl || !adminEl) return;
+
             screenEl.innerHTML = '';
             adminEl.innerHTML = '';
 
@@ -3738,6 +3902,7 @@
                 });
 
                 captureAdminSnapshot();
+                applyEditorRulesToUI();
                 renderAll();
                 switchMode('guest');
             } catch (err) {
