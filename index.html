@@ -175,7 +175,7 @@
         }
 
         body {
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
             background-color: var(--bg-surface);
             background-image: var(--bg-image);
             background-size: var(--bg-size);
@@ -183,6 +183,15 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", serif;
+            letter-spacing: -0.01em;
+        }
+
+        .font-ui {
+            font-family: 'DM Sans', "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
         }
 
         .font-editorial {
@@ -972,9 +981,9 @@
                                     <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-slate-100 to-slate-300 border border-slate-300 inline-flex items-center justify-center text-[8px] font-bold text-slate-700">0</span>
                                     <span>Asal</span>
                                 </button>
-                                <button type="button" data-filter="a4" onclick="selectPhotoFilter('a4')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
-                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-amber-200 to-orange-400 border border-amber-300 inline-flex items-center justify-center text-[8px] font-bold text-amber-950">A4</span>
-                                    <span>Analog</span>
+                                <button type="button" data-filter="a6" onclick="selectPhotoFilter('a6')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-rose-100 to-amber-200 border border-rose-200 inline-flex items-center justify-center text-[8px] font-bold text-stone-800">A6</span>
+                                    <span>A6</span>
                                 </button>
                                 <button type="button" data-filter="c1" onclick="selectPhotoFilter('c1')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
                                     <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-sky-300 to-emerald-400 border border-sky-300 inline-flex items-center justify-center text-[8px] font-bold text-slate-900">C1</span>
@@ -985,12 +994,12 @@
                                     <span>Cool</span>
                                 </button>
                                 <button type="button" data-filter="m5" onclick="selectPhotoFilter('m5')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
-                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-stone-300 to-amber-700/70 border border-stone-400 inline-flex items-center justify-center text-[8px] font-bold text-stone-900">M5</span>
-                                    <span>Vintage</span>
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-amber-200 to-stone-400 border border-stone-300 inline-flex items-center justify-center text-[8px] font-bold text-stone-900">M5</span>
+                                    <span>M5</span>
                                 </button>
-                                <button type="button" data-filter="f2" onclick="selectPhotoFilter('f2')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
-                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-rose-100 to-teal-200 border border-teal-200 inline-flex items-center justify-center text-[8px] font-bold text-slate-800">F2</span>
-                                    <span>Mellow</span>
+                                <button type="button" data-filter="hb2" onclick="selectPhotoFilter('hb2')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-indigo-200 to-slate-600 border border-indigo-300 inline-flex items-center justify-center text-[8px] font-bold text-white">HB2</span>
+                                    <span>HB2</span>
                                 </button>
                                 <button type="button" data-filter="g3" onclick="selectPhotoFilter('g3')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
                                     <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-rose-200 to-amber-200 border border-rose-300 inline-flex items-center justify-center text-[8px] font-bold text-rose-950">G3</span>
@@ -1000,9 +1009,9 @@
                                     <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-zinc-200 to-zinc-900 border border-zinc-600 inline-flex items-center justify-center text-[8px] font-bold text-white">B5</span>
                                     <span>B&amp;W</span>
                                 </button>
-                                <button type="button" data-filter="kp1" onclick="selectPhotoFilter('kp1')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
-                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-yellow-200 to-amber-500 border border-yellow-400 inline-flex items-center justify-center text-[8px] font-bold text-amber-950">KP1</span>
-                                    <span>Kodak</span>
+                                <button type="button" data-filter="vignette" onclick="selectPhotoFilter('vignette')" class="option-pill flex-shrink-0 py-1 px-2 text-[10px] font-semibold flex items-center gap-1">
+                                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-zinc-300 via-zinc-500 to-zinc-900 border border-zinc-500 inline-flex items-center justify-center text-[8px] font-bold text-white">VG</span>
+                                    <span>Vignette</span>
                                 </button>
                             </div>
                         </div>
@@ -1012,16 +1021,16 @@
                             <label class="block text-[11px] font-semibold theme-text-primary">Gaya Bingkai</label>
                             <div class="flex gap-1.5 overflow-x-auto sm:grid sm:grid-cols-3 pb-1 sm:pb-0">
                                 <button type="button" data-frame="polaroid" onclick="selectFrameStyle('polaroid')" class="option-pill active-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">🖼️ Polaroid</button>
+                                <button type="button" data-frame="editorial" onclick="selectFrameStyle('editorial')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">✨ Editorial</button>
+                                <button type="button" data-frame="pixel" onclick="selectFrameStyle('pixel')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">📐 Minimalis</button>
                                 <button type="button" data-frame="tiktok" onclick="selectFrameStyle('tiktok')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">🎵 TikTok</button>
                                 <button type="button" data-frame="ig" onclick="selectFrameStyle('ig')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">📸 Instagram</button>
-                                <button type="button" data-frame="editorial" onclick="selectFrameStyle('editorial')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">✨ Editorial</button>
                                 <button type="button" data-frame="film" onclick="selectFrameStyle('film')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">🎞️ Filem 35mm</button>
-                                <button type="button" data-frame="pixel" onclick="selectFrameStyle('pixel')" class="option-pill flex-shrink-0 py-1.5 px-2.5 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">📐 Minimalis</button>
                             </div>
                         </div>
 
-                        <!-- Pilihan 5 Palet Warna Minimalis (Baris Padat) -->
-                        <div class="space-y-1">
+                        <!-- Pilihan 5 Palet Warna Minimalis (Hanya dipaparkan untuk bingkai yang menyokong palet) -->
+                        <div id="frame-palette-section" class="space-y-1">
                             <label class="block text-[11px] font-semibold theme-text-primary">Palet Warna</label>
                             <div class="grid grid-cols-5 gap-1.5">
                                 <button type="button" data-theme="putih" onclick="selectFrameTheme('putih')" class="option-pill active-pill py-1 px-1.5 text-[10px] font-semibold flex items-center justify-center gap-1">
@@ -1048,7 +1057,22 @@
                                 <input type="text" id="guest-name-input" oninput="renderFramedCanvas()" placeholder="Nama anda" class="ed-input w-full px-3 py-2 text-xs">
                                 <input type="text" id="guest-date-input" oninput="renderFramedCanvas()" placeholder="Tarikh majlis" class="ed-input w-full px-3 py-2 text-xs">
                             </div>
-                            <input type="text" id="guest-caption-input" oninput="updatePreviewCaption(this.value)" placeholder="Ucapan ringkas..." class="ed-input w-full px-3 py-2 text-xs">
+                            <div class="relative" id="caption-emoji-wrap">
+                                <input type="text" id="guest-caption-input" oninput="updatePreviewCaption(this.value)" placeholder="Ucapan ringkas..." class="ed-input w-full px-3 py-2 pr-10 text-xs">
+                                <button type="button" id="btn-emoji-toggle" onclick="toggleEmojiPicker(event)" title="Tambah Emoji" aria-label="Pilih Emoji" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg hover:bg-black/5 flex items-center justify-center text-sm transition">
+                                    😊
+                                </button>
+                                <!-- Popover Pemilih 60 Emoji Positif Majlis -->
+                                <div id="emoji-picker-popover" class="hidden absolute right-0 bottom-full mb-2 z-50 w-72 sm:w-80 editorial-card-sm p-2.5 shadow-xl">
+                                    <div class="flex items-center justify-between border-b theme-border pb-1.5 mb-2">
+                                        <span class="text-[11px] font-semibold theme-text-primary">Emoji Majlis &amp; Kenduri (60)</span>
+                                        <button type="button" onclick="closeEmojiPicker()" class="text-[11px] font-semibold theme-text-muted hover:opacity-75 px-1">✕</button>
+                                    </div>
+                                    <div id="emoji-picker-grid" class="grid grid-cols-6 sm:grid-cols-8 gap-1 max-h-44 overflow-y-auto pr-0.5">
+                                        <!-- Dijana secara dinamik -->
+                                    </div>
+                                </div>
+                            </div>
                             <button onclick="publishPhoto()" class="ed-btn ed-btn-primary w-full py-2.5 text-xs sm:text-sm font-semibold">
                                 Kongsi ke Galeri
                             </button>
@@ -1473,7 +1497,7 @@
     <footer class="mt-8 border-t theme-border py-4 px-4 text-center text-xs font-medium theme-text-secondary" style="background: var(--header-bg);">
         <div class="w-full max-w-screen-2xl mx-auto flex flex-wrap items-center justify-center gap-2">
             <span id="footer-custom-text" class="hidden"></span>
-            <span id="app-version-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background-color: var(--accent-dark);">v4.6</span>
+            <span id="app-version-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background-color: var(--accent-dark);">v4.11</span>
         </div>
     </footer>
 
@@ -1498,10 +1522,19 @@
         // ==========================================
         // DATA & KEADAAN (STATE) APLIKASI
         // ==========================================
-        const APP_VERSION = 'v4.6';
+        const APP_VERSION = 'v4.11';
         const DEFAULT_APP_TITLE = "Bingkai Majlis";
         const DEFAULT_EVENT_NAME = "Walimatulurus Ali & Siti";
         const DEFAULT_BGM_URL = "https://cdn.pixabay.com/download/audio/2021/11/23/audio_64b2dd1bce.mp3";
+        // 60 Emoji Positif Berkaitan Majlis / Event / Kenduri
+        const EVENT_EMOJIS = [
+            '😊', '😄', '😁', '🥰', '😍', '🤩', '🥳', '🤗', '🥹', '😘',
+            '🙌', '👏', '🤲', '🙏', '💖', '💝', '💗', '💓', '💞', '💘',
+            '❤️', '🤍', '💛', '💚', '💜', '✨', '🌟', '💫', '🎉', '🎊',
+            '🎈', '🎁', '🎀', '💐', '🌸', '🌹', '🌺', '🌷', '🌻', '🌼',
+            '🌿', '🍀', '💍', '💎', '👑', '👰', '🤵', '💑', '👨‍👩‍👧‍👦', '🕌',
+            '🎂', '🍰', '🧁', '🥂', '🍽️', '📸', '🎶', '🎵', '🕊️', '🌈'
+        ];
         const DEFAULT_PHOTOS = [
             {
                 id: 'demo-1',
@@ -1524,40 +1557,42 @@
                 url: 'https://placehold.co/600x750/FAF6EE/2C2621?text=Selfie+Di+%0ABooth+%F0%9F%93%B8',
                 author: 'Kak Long',
                 caption: 'Momen indah bersama seluruh keluarga besar hari ini!',
-                time: '01:05 PM',
+                time: '1:05 PM',
                 createdAt: Date.now() - 10000
             }
         ];
 
         const FRAME_THEMES = {
-            putih: { bg: '#FFFFFF', text: '#2D332B', sub: '#687365', border: '#E5EAE0', accent: '#4B6043' },
-            krim:  { bg: '#FAF6EE', text: '#2C2621', sub: '#7D7265', border: '#E8DFD1', accent: '#B45309' },
-            arang: { bg: '#18181B', text: '#F8FAFC', sub: '#A1A1AA', border: '#3F3F46', accent: '#9AB889' },
-            sage:  { bg: '#EDF3EA', text: '#1F3022', sub: '#5A715D', border: '#D1E0CE', accent: '#4B6043' },
-            blush: { bg: '#FDF2F4', text: '#3F1D2B', sub: '#8C5B6E', border: '#F5D5DC', accent: '#E11D48' }
+            putih: { bg: '#FFFFFF', text: '#1F2937', sub: '#6B7280', accent: '#4B6043', border: '#E5E7EB' },
+            krim:  { bg: '#FAF6EE', text: '#2C2621', sub: '#7C6F64', accent: '#8A6A4B', border: '#E6DCCB' },
+            arang: { bg: '#1E293B', text: '#F8FAFC', sub: '#CBD5E1', accent: '#9AB889', border: '#334155' },
+            sage:  { bg: '#EBF2EE', text: '#24342B', sub: '#5A7064', accent: '#4B6043', border: '#C9DBD1' },
+            blush: { bg: '#FDF2F4', text: '#3B232A', sub: '#8A5A68', accent: '#A8556B', border: '#F3D5DC' }
+        };
+
+        // 8 Filter Warna Ala VSCO (A6, C1, HB1, M5, HB2, G3, B5, Vignette + Asal)
+        const PHOTO_FILTERS = {
+            original: { label: 'Asal', css: 'none', tint: null, vignette: false },
+            a6:       { label: 'A6', css: 'contrast(1.04) saturate(0.88) brightness(1.06) sepia(0.10)', tint: 'rgba(255, 241, 232, 0.10)', vignette: false },
+            c1:       { label: 'C1 Vibrant', css: 'contrast(1.12) saturate(1.24) brightness(1.06)', tint: 'rgba(14, 165, 233, 0.06)', vignette: false },
+            hb1:      { label: 'HB1 Cool', css: 'contrast(1.12) saturate(0.86) brightness(1.04) hue-rotate(-8deg)', tint: 'rgba(56, 189, 248, 0.09)', vignette: false },
+            m5:       { label: 'M5', css: 'contrast(0.92) saturate(0.76) brightness(1.05) sepia(0.18)', tint: 'rgba(214, 198, 178, 0.12)', vignette: false },
+            hb2:      { label: 'HB2', css: 'contrast(1.15) saturate(0.78) brightness(1.02) hue-rotate(-14deg)', tint: 'rgba(99, 102, 241, 0.08)', vignette: false },
+            g3:       { label: 'G3 Portrait', css: 'contrast(1.05) saturate(1.10) brightness(1.06)', tint: 'rgba(240, 249, 255, 0.08)', vignette: false },
+            b5:       { label: 'B5 B&W', css: 'grayscale(1) contrast(1.22) brightness(1.02)', tint: null, vignette: false },
+            vignette: { label: 'Vignette', css: 'contrast(1.08) saturate(0.95) brightness(1.02)', tint: null, vignette: true }
         };
 
         const FRAME_STYLE_META = {
-            polaroid: { label: 'Polaroid', icon: '🖼️' },
-            tiktok:   { label: 'TikTok', icon: '🎵' },
-            ig:       { label: 'Instagram', icon: '📸' },
-            editorial:{ label: 'Editorial', icon: '✨' },
-            film:     { label: 'Filem 35mm', icon: '🎞️' },
-            pixel:    { label: 'Minimalis', icon: '📐' }
+            polaroid:  { label: 'Polaroid', icon: '🖼️' },
+            editorial: { label: 'Editorial', icon: '✨' },
+            pixel:     { label: 'Minimalis', icon: '📐' },
+            tiktok:    { label: 'TikTok', icon: '🎵' },
+            ig:        { label: 'Instagram', icon: '📸' },
+            film:      { label: 'Filem 35mm', icon: '🎞️' }
         };
 
-        // 8 Filter Warna Ala VSCO (+ Asal)
-        const PHOTO_FILTERS = {
-            original: { label: 'Asal', css: 'none', tint: null },
-            a4:       { label: 'A4 Analog', css: 'contrast(1.06) saturate(0.92) sepia(0.20) brightness(1.03)', tint: 'rgba(245, 158, 11, 0.08)' },
-            c1:       { label: 'C1 Vibrant', css: 'contrast(1.12) saturate(1.28) brightness(1.04)', tint: 'rgba(14, 165, 233, 0.05)' },
-            hb1:      { label: 'HB1 Cool', css: 'contrast(1.14) saturate(0.82) brightness(0.98) hue-rotate(-6deg)', tint: 'rgba(30, 58, 138, 0.11)' },
-            m5:       { label: 'M5 Vintage', css: 'contrast(0.92) saturate(0.80) sepia(0.30) brightness(1.06)', tint: 'rgba(180, 130, 80, 0.10)' },
-            f2:       { label: 'F2 Mellow', css: 'contrast(0.95) saturate(0.88) brightness(1.06) sepia(0.12)', tint: 'rgba(20, 184, 166, 0.07)' },
-            g3:       { label: 'G3 Portrait', css: 'contrast(1.05) saturate(1.14) brightness(1.04) sepia(0.10)', tint: 'rgba(244, 114, 182, 0.08)' },
-            b5:       { label: 'B5 B&W', css: 'grayscale(1) contrast(1.22) brightness(0.98)', tint: null },
-            kp1:      { label: 'KP1 Kodak', css: 'contrast(1.08) saturate(1.12) sepia(0.22) brightness(1.02)', tint: 'rgba(234, 179, 8, 0.09)' }
-        };
+        const PALETTE_SUPPORTED_FRAMES = ['polaroid', 'editorial', 'pixel'];
 
         const ALL_FILTER_KEYS = Object.keys(PHOTO_FILTERS);
         const ALL_FRAME_KEYS = Object.keys(FRAME_STYLE_META);
@@ -1614,6 +1649,9 @@
         window.syncQuickName = syncQuickName;
         window.handleImageSelected = handleImageSelected;
         window.updatePreviewCaption = updatePreviewCaption;
+        window.toggleEmojiPicker = toggleEmojiPicker;
+        window.closeEmojiPicker = closeEmojiPicker;
+        window.insertCaptionEmoji = insertCaptionEmoji;
         window.cancelPreview = cancelPreview;
         window.publishPhoto = publishPhoto;
         window.setCameraFacing = setCameraFacing;
@@ -2274,7 +2312,7 @@
         }
 
         function setAllRulesEnabled(enableAll) {
-            state.allowedFilters = enableAll ? [...ALL_FILTER_KEYS] : ['original', 'a4', 'f2', 'b5'];
+            state.allowedFilters = enableAll ? [...ALL_FILTER_KEYS] : ['original', 'a6', 'hb2', 'vignette'];
             state.allowedFrames = enableAll ? [...ALL_FRAME_KEYS] : ['polaroid', 'editorial', 'pixel'];
             markAdminDirty();
             applyEditorRulesToUI();
@@ -2317,6 +2355,8 @@
             if (labelEl && PHOTO_FILTERS[state.selectedPhotoFilter]) {
                 labelEl.innerText = PHOTO_FILTERS[state.selectedPhotoFilter].label;
             }
+
+            updateFramePaletteVisibility();
 
             if (needsRender && state.rawImageObj) {
                 renderFramedCanvas();
@@ -2630,6 +2670,7 @@
                 }
 
                 selectPhotoFilter('original', false);
+                updateFramePaletteVisibility();
                 document.getElementById('guest-welcome-card').classList.add('hidden');
                 const modal = document.getElementById('preview-modal');
                 modal.classList.remove('hidden');
@@ -2638,19 +2679,23 @@
             };
             img.src = dataUrl;
         }
+        function updateFramePaletteVisibility() {
+            const paletteSection = document.getElementById('frame-palette-section');
+            if (!paletteSection) return;
+            const supportsPalette = PALETTE_SUPPORTED_FRAMES.includes(state.selectedFrameStyle);
+            paletteSection.classList.toggle('hidden', !supportsPalette);
+        }
 
         async function handleImageSelected(event) {
-            const file = event.target.files[0];
+            const file = event.target.files?.[0];
             if (!file) return;
-            showToast('Memuatkan gambar ke editor... ⏳', '#4B6043');
+            showToast('Memproses gambar... ⏳', '#4B6043');
             try {
-                const compressed = await compressImage(file, 1100, 0.88);
+                const compressed = await compressImage(file, 1080, 0.88);
                 loadPhotoIntoEditor(compressed);
             } catch (err) {
-                console.error(err);
+                console.error('Gagal memproses gambar:', err);
                 showToast('Gagal memproses gambar.', '#E11D48');
-            } finally {
-                event.target.value = '';
             }
         }
 
@@ -2658,7 +2703,42 @@
             renderFramedCanvas();
         }
 
+        function renderEmojiPicker() {
+            const grid = document.getElementById('emoji-picker-grid');
+            if (!grid) return;
+            grid.innerHTML = EVENT_EMOJIS.map(emoji => `
+                <button type="button" onclick="insertCaptionEmoji('${emoji}')" class="w-8 h-8 rounded-lg hover:bg-black/5 active:scale-90 flex items-center justify-center text-base transition" title="${emoji}">
+                    ${emoji}
+                </button>
+            `).join('');
+        }
+
+        function toggleEmojiPicker(event) {
+            if (event) event.stopPropagation();
+            const popover = document.getElementById('emoji-picker-popover');
+            if (!popover) return;
+            popover.classList.toggle('hidden');
+        }
+
+        function closeEmojiPicker() {
+            const popover = document.getElementById('emoji-picker-popover');
+            if (popover) popover.classList.add('hidden');
+        }
+
+        function insertCaptionEmoji(emoji) {
+            const input = document.getElementById('guest-caption-input');
+            if (!input) return;
+            const start = input.selectionStart ?? input.value.length;
+            const end = input.selectionEnd ?? input.value.length;
+            input.value = input.value.slice(0, start) + emoji + input.value.slice(end);
+            const nextPos = start + emoji.length;
+            input.focus();
+            input.setSelectionRange(nextPos, nextPos);
+            updatePreviewCaption(input.value);
+        }
+
         function cancelPreview() {
+            closeEmojiPicker();
             state.rawImageObj = null;
             state.tempImage = null;
             document.getElementById('preview-modal').classList.add('hidden');
@@ -2760,6 +2840,7 @@
             document.querySelectorAll('[data-frame]').forEach(btn => {
                 btn.classList.toggle('active-pill', btn.dataset.frame === style);
             });
+            updateFramePaletteVisibility();
             renderFramedCanvas();
         }
 
@@ -2817,17 +2898,31 @@
                 ctx.fillStyle = filterObj.tint;
                 ctx.fillRect(x, y, w, h);
             }
+            if (filterObj.vignette) {
+                const rad = Math.hypot(w, h) * 0.52;
+                const grad = ctx.createRadialGradient(
+                    x + w * 0.5, y + h * 0.5, Math.min(w, h) * 0.24,
+                    x + w * 0.5, y + h * 0.5, rad
+                );
+                grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                grad.addColorStop(0.68, 'rgba(0, 0, 0, 0.14)');
+                grad.addColorStop(1, 'rgba(0, 0, 0, 0.58)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(x, y, w, h);
+            }
             ctx.restore();
         }
 
         function drawClippedText(ctx, text, x, y, maxWidth, align = 'left') {
             ctx.textAlign = align;
-            let display = text || '';
-            while (display.length > 1 && ctx.measureText(display).width > maxWidth) {
-                display = display.slice(0, -1);
+            const chars = Array.from(text || '');
+            let displayChars = [...chars];
+            while (displayChars.length > 1 && ctx.measureText(displayChars.join('')).width > maxWidth) {
+                displayChars.pop();
             }
-            if (display !== text && display.length > 3) {
-                display = display.slice(0, -3) + '...';
+            let display = displayChars.join('');
+            if (displayChars.length !== chars.length && displayChars.length > 3) {
+                display = displayChars.slice(0, -3).join('') + '...';
             }
             ctx.fillText(display, x, y);
         }
@@ -2865,11 +2960,11 @@
                 drawClippedText(ctx, eventTitle, W / 2, 756, W - 100, 'center');
 
                 ctx.fillStyle = theme.sub;
-                ctx.font = '500 20px "DM Sans", sans-serif';
+                ctx.font = '500 20px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `"${caption}"`, W / 2, 796, W - 100, 'center');
 
                 ctx.fillStyle = theme.accent;
-                ctx.font = '600 16px "DM Sans", sans-serif';
+                ctx.font = '600 16px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `${author}  •  ${dateStr}`, W / 2, 842, W - 100, 'center');
             } else if (style === 'tiktok') {
                 drawCoverImage(ctx, img, 0, 0, W, H);
@@ -2882,35 +2977,38 @@
                 ctx.fillStyle = 'rgba(0,0,0,0.5)';
                 ctx.fillRect(28, 28, 240, 38);
                 ctx.fillStyle = '#FFFFFF';
-                ctx.font = '600 16px "DM Sans", sans-serif';
+                ctx.font = '600 16px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `● ${dateStr}`, 44, 53, 210, 'left');
 
                 ctx.fillStyle = '#FFFFFF';
-                ctx.font = '700 24px "DM Sans", sans-serif';
+                ctx.font = '700 24px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `@${author}`, 34, H - 118, W - 68, 'left');
 
-                ctx.font = '400 22px "DM Sans", sans-serif';
+                ctx.font = '400 22px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, caption, 34, H - 82, W - 68, 'left');
 
                 ctx.fillStyle = '#B8D4A8';
-                ctx.font = '600 18px "DM Sans", sans-serif';
+                ctx.font = '600 18px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `♪ ${eventTitle} • #${appTitle.replace(/\s+/g, '')}`, 34, H - 42, W - 68, 'left');
             } else if (style === 'ig') {
-                ctx.fillStyle = theme.text;
-                ctx.font = '700 20px "DM Sans", sans-serif';
+                const igTheme = FRAME_THEMES.putih;
+                ctx.fillStyle = igTheme.bg;
+                ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = igTheme.text;
+                ctx.font = '700 20px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, author, 36, 52, 420, 'left');
-                ctx.fillStyle = theme.sub;
-                ctx.font = '500 16px "DM Sans", sans-serif';
+                ctx.fillStyle = igTheme.sub;
+                ctx.font = '500 16px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, eventTitle, 36, 76, 420, 'left');
                 drawClippedText(ctx, dateStr, W - 36, 62, 200, 'right');
 
                 drawCoverImage(ctx, img, 0, 96, W, 640);
 
-                ctx.fillStyle = theme.text;
-                ctx.font = '600 22px "DM Sans", sans-serif';
+                ctx.fillStyle = igTheme.text;
+                ctx.font = '600 22px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `${author}  ${caption}`, 36, 790, W - 72, 'left');
-                ctx.fillStyle = theme.accent;
-                ctx.font = '600 16px "DM Sans", sans-serif';
+                ctx.fillStyle = igTheme.accent;
+                ctx.font = '600 16px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `#${appTitle.replace(/\s+/g, '')}  •  ${eventTitle}`, 36, 832, W - 72, 'left');
             } else if (style === 'editorial') {
                 ctx.strokeStyle = theme.border;
@@ -2918,21 +3016,21 @@
                 ctx.strokeRect(24, 24, W - 48, H - 48);
 
                 ctx.fillStyle = theme.accent;
-                ctx.font = '600 15px "DM Sans", sans-serif';
+                ctx.font = '600 15px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, dateStr.toUpperCase(), W / 2, 68, W - 100, 'center');
 
                 ctx.fillStyle = theme.text;
-                ctx.font = '600 36px "Cormorant Garamond", Georgia, serif';
+                ctx.font = '600 36px "Cormorant Garamond", Georgia, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", serif';
                 drawClippedText(ctx, eventTitle, W / 2, 112, W - 100, 'center');
 
                 drawCoverImage(ctx, img, 56, 138, W - 112, 610);
 
                 ctx.fillStyle = theme.text;
-                ctx.font = 'italic 24px "Cormorant Garamond", Georgia, serif';
+                ctx.font = 'italic 24px "Cormorant Garamond", Georgia, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", serif';
                 drawClippedText(ctx, `"${caption}"`, W / 2, 796, W - 100, 'center');
 
                 ctx.fillStyle = theme.sub;
-                ctx.font = '500 16px "DM Sans", sans-serif';
+                ctx.font = '500 16px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `— ${author}`, W / 2, 836, W - 100, 'center');
             } else if (style === 'film') {
                 ctx.fillStyle = '#141414';
@@ -2948,18 +3046,18 @@
                 ctx.font = '600 18px monospace';
                 drawClippedText(ctx, `${dateStr}  •  ${eventTitle}`, 52, 780, W - 104, 'left');
                 ctx.fillStyle = '#E5E7EB';
-                ctx.font = '400 20px "DM Sans", sans-serif';
+                ctx.font = '400 20px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `${author}: ${caption}`, 52, 822, W - 104, 'left');
             } else {
                 drawCoverImage(ctx, img, 32, 32, W - 64, 720);
                 ctx.fillStyle = theme.text;
-                ctx.font = '600 26px "Cormorant Garamond", Georgia, serif';
+                ctx.font = '600 26px "Cormorant Garamond", Georgia, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", serif';
                 drawClippedText(ctx, eventTitle, 36, 798, 430, 'left');
                 ctx.fillStyle = theme.sub;
-                ctx.font = '500 17px "DM Sans", sans-serif';
+                ctx.font = '500 17px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, `${author} — ${caption}`, 36, 834, 480, 'left');
                 ctx.fillStyle = theme.accent;
-                ctx.font = '600 16px "DM Sans", sans-serif';
+                ctx.font = '600 16px "DM Sans", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
                 drawClippedText(ctx, dateStr, W - 36, 816, 180, 'right');
             }
 
@@ -3881,11 +3979,21 @@
                 updateAdminPasswordUI();
                 updateSpeakerIndicator(false);
                 initCanvasPanZoomInteractions();
+                renderEmojiPicker();
 
+                document.addEventListener('click', (e) => {
+                    const wrap = document.getElementById('caption-emoji-wrap');
+                    if (wrap && !wrap.contains(e.target)) {
+                        closeEmojiPicker();
+                    }
+                });
                 document.addEventListener('fullscreenchange', () => {
                     updateFullscreenButtonUI(!!document.fullscreenElement || isPseudoFullscreen);
                 });
                 document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeEmojiPicker();
+                    }
                     if (e.key === 'Escape' && isPseudoFullscreen) {
                         exitPseudoFullscreen();
                     }
