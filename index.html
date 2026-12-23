@@ -15,10 +15,10 @@
 
     <style>
         /* ==========================================
-           ASAS GAYA EDITORIAL MINIMALIS & 3 TEMA
+           ASAS GAYA EDITORIAL MINIMALIS & 6 TEMA
            ========================================== */
         :root {
-            /* Tema 1 (Lalai): Sage Editorial (Seperti Lampiran) */
+            /* Tema 1 (Lalai): Sage Editorial */
             --bg-surface: #FCFBF8;
             --bg-image: radial-gradient(at 10% 0%, rgba(163, 191, 148, 0.14) 0px, transparent 50%),
                         radial-gradient(at 90% 100%, rgba(163, 191, 148, 0.10) 0px, transparent 50%);
@@ -194,15 +194,6 @@
             font-family: 'DM Sans', "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
         }
 
-        .font-editorial {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            letter-spacing: -0.01em;
-        }
-
-        .font-ui {
-            font-family: 'DM Sans', sans-serif;
-        }
-
         .digital-clock-num {
             font-variant-numeric: tabular-nums;
             letter-spacing: 0.04em;
@@ -261,7 +252,7 @@
             border: 1px solid transparent;
             transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             border-radius: 14px;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'DM Sans', "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
             font-weight: 600;
             cursor: pointer;
         }
@@ -387,7 +378,7 @@
             animation: speakerPulse 1.5s ease-in-out infinite;
         }
 
-        /* Animasi Mozek Tile & Pratonton Besar 5 Saat (Skrin TV) */
+        /* Animasi Mozek Tile & Pratonton Besar (Skrin TV) */
         @keyframes tilePop {
             0% { opacity: 0; transform: scale(0.92); }
             100% { opacity: 1; transform: scale(1); }
@@ -403,14 +394,6 @@
             box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35), 0 12px 24px -6px rgba(0, 0, 0, 0.55) !important;
         }
 
-        @keyframes spotlightIn {
-            0% { opacity: 0; transform: scale(0.94) translateY(10px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .spotlight-enter {
-            animation: spotlightIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
         @keyframes progressShrink {
             0% { width: 100%; }
             100% { width: 0%; }
@@ -419,15 +402,11 @@
             animation: progressShrink 6s linear forwards;
         }
 
-        /* Tindihan Vignette Overlay + Efek Flip Kertas & Fade In/Out */
+        /* Tindihan Vignette Overlay & Fade In/Out */
         .screen-vignette-bg {
             background: radial-gradient(circle at center, rgba(12, 15, 12, 0.56) 0%, rgba(6, 8, 6, 0.90) 78%, rgba(0, 0, 0, 0.96) 100%);
             backdrop-filter: blur(3px);
             -webkit-backdrop-filter: blur(3px);
-        }
-
-        .paper-flip-stage {
-            perspective: 1600px;
         }
 
         @keyframes vignetteFadeIn {
@@ -473,49 +452,6 @@
 
         .spotlight-duo-out {
             animation: spotlightDuoOut 0.45s ease forwards;
-        }
-
-        @keyframes paperFlipIn {
-            0% {
-                opacity: 0;
-                transform: rotateY(-78deg) scale(0.92) translateY(12px);
-                filter: brightness(0.75);
-            }
-            60% {
-                opacity: 1;
-                transform: rotateY(7deg) scale(1.01) translateY(0);
-                filter: brightness(1.03);
-            }
-            100% {
-                opacity: 1;
-                transform: rotateY(0deg) scale(1) translateY(0);
-                filter: brightness(1);
-            }
-        }
-
-        @keyframes paperFlipOut {
-            0% {
-                opacity: 1;
-                transform: rotateY(0deg) scale(1);
-                filter: brightness(1);
-            }
-            100% {
-                opacity: 0;
-                transform: rotateY(82deg) scale(0.92);
-                filter: brightness(0.7);
-            }
-        }
-
-        .paper-flip-in {
-            transform-origin: center center;
-            backface-visibility: hidden;
-            animation: paperFlipIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .paper-flip-out {
-            transform-origin: center center;
-            backface-visibility: hidden;
-            animation: paperFlipOut 0.42s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
         }
 
         /* Skrin Penuh TV 100vw x 100vh */
@@ -602,7 +538,7 @@
     <!-- Notifikasi Toast (Ganti alert) -->
     <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Pemain Audio Latar Global (Pixabay Music) -->
+    <!-- Pemain Audio Latar Global -->
     <audio id="bgm-audio" preload="none" crossorigin="anonymous"></audio>
 
     <!-- Modal Pengesahan Amaran (Padam Gambar / Tetapan) -->
@@ -746,7 +682,6 @@
 
                 <!-- Lapisan HUD Viewfinder (Grid Rule-of-Thirds + Penanda Fokus) -->
                 <div class="pointer-events-none absolute inset-0">
-                    <!-- Garisan Grid 3x3 -->
                     <div class="absolute inset-0 grid grid-cols-3 grid-rows-3 opacity-20">
                         <div class="border-r border-b border-white"></div>
                         <div class="border-r border-b border-white"></div>
@@ -758,16 +693,13 @@
                         <div class="border-r border-white"></div>
                         <div></div>
                     </div>
-                    <!-- 4 Penanda Bucu Fokus -->
                     <div class="absolute top-3.5 left-3.5 w-5 h-5 border-t-2 border-l-2 border-white/75 rounded-tl-md"></div>
                     <div class="absolute top-3.5 right-3.5 w-5 h-5 border-t-2 border-r-2 border-white/75 rounded-tr-md"></div>
                     <div class="absolute bottom-3.5 left-3.5 w-5 h-5 border-b-2 border-l-2 border-white/75 rounded-bl-md"></div>
                     <div class="absolute bottom-3.5 right-3.5 w-5 h-5 border-b-2 border-r-2 border-white/75 rounded-br-md"></div>
-                    <!-- Retikel Fokus Tengah -->
                     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-white/35 flex items-center justify-center">
                         <div class="w-1.5 h-1.5 rounded-full bg-amber-300/80"></div>
                     </div>
-                    <!-- Lencana Atas & Bawah -->
                     <div class="absolute inset-3 flex flex-col justify-between">
                         <div class="flex items-center justify-between">
                             <span class="bg-black/60 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-1 rounded-full" id="live-cam-event-badge">Bingkai Majlis</span>
@@ -782,17 +714,14 @@
 
             <!-- Bar Kawalan Shutter & Switch Camera -->
             <div class="flex items-center justify-between gap-3 pt-1 px-1">
-                <!-- Pintasan Galeri -->
                 <button type="button" onclick="openGalleryFromCamera()" class="ed-btn bg-white/10 hover:bg-white/20 text-white border-white/15 w-12 h-12 rounded-full flex items-center justify-center text-base" title="Pilih dari Galeri">
                     🖼️
                 </button>
 
-                <!-- Butang Shutter Utama -->
                 <button type="button" onclick="captureLivePhoto()" aria-label="Tangkap Gambar" class="w-16 h-16 rounded-full border-4 border-white/90 p-1 flex items-center justify-center hover:scale-105 active:scale-95 transition shadow-lg">
                     <span class="w-full h-full rounded-full bg-white block"></span>
                 </button>
 
-                <!-- Butang Switch Camera -->
                 <button type="button" onclick="toggleLiveCameraFacing()" title="Tukar Kamera Hadapan / Belakang" aria-label="Tukar Kamera" class="ed-btn bg-white/10 hover:bg-white/20 text-white border-white/15 w-12 h-12 rounded-full flex items-center justify-center">
                     <svg viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
@@ -810,20 +739,17 @@
         <div class="w-full max-w-screen-2xl mx-auto flex flex-col items-center gap-1.5">
             <!-- Baris 1: Tarikh (Kiri) | Tajuk & Butiran (Tengah) | Jam Digit (Kanan) -->
             <div class="w-full flex items-center justify-between gap-2 sm:gap-4">
-                <!-- Sebelah Kiri: Tarikh Ringkas Sebaris -->
                 <div class="flex items-center gap-1.5 text-[11px] sm:text-xs theme-text-muted flex-shrink-0">
                     <span id="header-day-text" class="hidden sm:inline font-medium">Jumaat</span>
                     <span class="hidden sm:inline opacity-40">•</span>
                     <span id="header-date-text" class="font-medium theme-text-secondary">18 Dis 2026</span>
                 </div>
 
-                <!-- Tengah: Tajuk Editorial Serif & Deskripsi -->
                 <div class="flex-1 min-w-0 text-center px-1">
                     <h1 id="nav-app-title" class="font-editorial text-lg sm:text-xl font-bold theme-text-primary leading-none truncate">Bingkai Majlis</h1>
                     <p id="nav-event-name" class="text-[11px] font-medium theme-text-muted leading-tight truncate mt-0.5">Walimatulurus Ali &amp; Siti</p>
                 </div>
 
-                <!-- Sebelah Kanan: Jam Digit Ringkas -->
                 <div class="flex items-center gap-1.5 flex-shrink-0">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500/80 hidden sm:inline-block"></span>
                     <span id="header-clock-text" class="digital-clock-num text-xs sm:text-sm font-semibold theme-text-secondary">00:00:00</span>
@@ -845,7 +771,6 @@
                     Admin
                 </button>
                 <div class="w-px h-3.5 bg-current opacity-15 mx-0.5"></div>
-                <!-- Indikator Speaker Minimalis (Kelihatan di Semua Mod) -->
                 <button onclick="toggleBgmQuick()" id="bgm-speaker-btn" title="Hidupkan Lagu Latar" aria-label="Hidupkan atau matikan lagu latar" class="ed-btn rounded-full relative p-1.5 theme-text-secondary hover:bg-white/70 flex items-center justify-center flex-shrink-0">
                     <span id="bgm-speaker-icon" class="w-3.5 h-3.5 flex items-center justify-center">
                         <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -868,17 +793,15 @@
         <!-- ========================================== -->
         <section id="view-guest" class="w-full space-y-6">
 
-            <!-- Kad Utama Pelawat Berkonsep Editorial (Seperti Lampiran) -->
+            <!-- Kad Utama Pelawat Berkonsep Editorial -->
             <div id="guest-welcome-card" class="max-w-md mx-auto editorial-card px-6 sm:px-9 py-8 sm:py-10 text-center space-y-6">
 
                 <!-- Gambar Utama Majlis: Penuh Tanpa Crop jika Muat Naik, Gerbang (Arch) jika Lalai -->
                 <div class="flex items-center justify-center">
-                    <!-- Paparan Gambar Muat Naik Penuh Mengikut Nisbah Asal + Soft Border -->
                     <div id="guest-hero-uploaded-wrap" class="hidden hero-soft-frame">
                         <img id="guest-hero-img" src="" alt="Gambar Majlis" class="block w-auto max-w-full max-h-[340px] h-auto object-contain rounded-[16px]">
                     </div>
 
-                    <!-- Paparan Ilustrasi Gerbang (Arch) Lalai -->
                     <div id="guest-hero-placeholder" class="mx-auto w-44 sm:w-48 aspect-[4/4.6] arch-frame relative flex flex-col items-center justify-center p-5 text-center" style="background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface-white) 100%);">
                         <svg viewBox="0 0 120 120" class="w-24 h-24 opacity-80" fill="none" stroke="currentColor" style="color: var(--accent-dark);">
                             <path d="M60 98 C60 72, 42 54, 24 44" stroke-width="1.6" stroke-linecap="round"/>
@@ -921,7 +844,6 @@
                         <input type="text" id="guest-quick-name" oninput="syncQuickName(this.value)" placeholder="Cth: Aisyah / Keluarga Pengantin" class="ed-input w-full px-4 py-3 text-sm">
                     </div>
 
-                    <!-- Butang Utama Ala Lampiran -->
                     <div class="space-y-2.5 pt-1">
                         <button onclick="openSmartCamera()" class="ed-btn ed-btn-primary w-full py-3.5 px-5 text-sm flex items-center justify-center gap-2.5">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1016,7 +938,7 @@
                             </div>
                         </div>
 
-                        <!-- Pilihan 6 Gaya Bingkai (Baris Padat) -->
+                        <!-- Pilihan 6 Gaya Bingkai (Turutan 1. Polaroid, 2. Editorial, 3. Minimalis Dahulu) -->
                         <div class="space-y-1">
                             <label class="block text-[11px] font-semibold theme-text-primary">Gaya Bingkai</label>
                             <div class="flex gap-1.5 overflow-x-auto sm:grid sm:grid-cols-3 pb-1 sm:pb-0">
@@ -1051,7 +973,7 @@
                             </div>
                         </div>
 
-                        <!-- Maklumat Teks Bingkai (Padat) -->
+                        <!-- Maklumat Teks Bingkai + Pemilih 60 Emoji -->
                         <div class="space-y-2 pt-0.5">
                             <div class="grid grid-cols-2 gap-2">
                                 <input type="text" id="guest-name-input" oninput="renderFramedCanvas()" placeholder="Nama anda" class="ed-input w-full px-3 py-2 text-xs">
@@ -1343,12 +1265,12 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <!-- Sekatan Filter VSCO -->
                     <div class="theme-bg-muted border theme-border rounded-2xl p-4 space-y-3">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <div>
                                 <h3 class="text-xs font-bold theme-text-primary">Filter Warna Ala VSCO Dibenarkan</h3>
                                 <p class="text-[11px] theme-text-muted">Sekurang-kurangnya 1 filter mesti kekal aktif (Asal sentiasa tersedia).</p>
                             </div>
-                            <span id="rule-filter-count" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border theme-border theme-text-accent">9 / 9</span>
+                            <span id="rule-filter-count" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border theme-border theme-text-accent flex-shrink-0">9 / 9</span>
                         </div>
                         <div id="admin-rule-filters" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                             <!-- Dijana secara dinamik -->
@@ -1357,12 +1279,12 @@
 
                     <!-- Sekatan Gaya Bingkai -->
                     <div class="theme-bg-muted border theme-border rounded-2xl p-4 space-y-3">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <div>
                                 <h3 class="text-xs font-bold theme-text-primary">Gaya Bingkai Dibenarkan</h3>
-                                <p class="text-[11px] theme-text-muted">Pilih bingkai yang boleh digunakan oleh tetamu di editor.</p>
+                                <p class="text-[11px] theme-text-muted">Sekurang-kurangnya 1 gaya bingkai mesti kekal aktif untuk pengguna.</p>
                             </div>
-                            <span id="rule-frame-count" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border theme-border theme-text-accent">6 / 6</span>
+                            <span id="rule-frame-count" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border theme-border theme-text-accent flex-shrink-0">6 / 6</span>
                         </div>
                         <div id="admin-rule-frames" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                             <!-- Dijana secara dinamik -->
@@ -1371,10 +1293,9 @@
                 </div>
             </div>
 
-            <!-- Baris 3: Kata Laluan Admin & Lagu Latar Pixabay -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                <!-- Keselamatan & Kata Laluan Admin -->
+            <!-- Baris 3: Kata Laluan Admin & Lagu Latar Majlis (2 Lajur Sebelah-Menyebelah) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                <!-- Kata Laluan Admin -->
                 <div class="editorial-card p-6 space-y-4">
                     <div class="flex items-center justify-between border-b theme-border pb-3">
                         <div class="flex items-center gap-2.5">
@@ -1385,29 +1306,37 @@
                             Tiada Kata Laluan
                         </span>
                     </div>
+
                     <p class="text-xs theme-text-secondary leading-relaxed">
-                        Tetapkan atau ubah kata laluan untuk melindungi tab Admin. Disimpan terus ke pangkalan data Firestore.
+                        Tetapkan atau tukar kata laluan untuk melindungi ruangan Tetapan Admin daripada diakses oleh tetamu.
                     </p>
+
                     <div class="space-y-3">
-                        <div class="relative">
-                            <input type="password" id="admin-new-pass-input" oninput="markAdminDirty()" placeholder="Masukkan kata laluan baharu (biarkan kosong jika tiada perubahan)..." class="ed-input w-full px-3.5 py-2.5 pr-12 text-sm">
-                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm theme-text-muted hover:opacity-80" title="Tunjuk/Sembunyi">👁️</button>
+                        <div class="space-y-1.5">
+                            <label for="admin-new-pass-input" class="block text-xs font-semibold theme-text-secondary">Kata Laluan Baharu</label>
+                            <div class="relative flex items-center">
+                                <input type="password" id="admin-new-pass-input" oninput="markAdminDirty()" placeholder="Biarkan kosong jika tiada perubahan..." class="ed-input w-full px-3.5 py-2.5 pr-16 text-sm">
+                                <button type="button" onclick="togglePasswordVisibility()" class="absolute right-2.5 text-[11px] font-semibold theme-text-secondary hover:opacity-80 px-2 py-1 rounded-lg theme-bg-muted">
+                                    Lihat
+                                </button>
+                            </div>
                         </div>
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-[11px] theme-text-muted">Akan disimpan apabila butang <strong>Simpan Semua Tetapan</strong> ditekan.</span>
-                            <button onclick="clearAdminPassword()" id="btn-clear-pass" class="hidden ed-btn bg-rose-50 text-rose-600 border-rose-200 px-3.5 py-2 text-xs">
-                                🔓 Buang Kata Laluan
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <p class="text-[11px] theme-text-muted">Tekan <strong>Simpan Semua Tetapan</strong> di atas untuk mengesahkan.</p>
+                            <button type="button" id="btn-clear-pass" onclick="clearAdminPassword()" class="hidden ed-btn bg-rose-50 text-rose-600 border-rose-200 px-3 py-1.5 text-xs">
+                                🗑️ Buang Kata Laluan
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Lagu Latar Majlis (Pixabay Music) -->
+                <!-- Lagu Latar Majlis (Lalai, Muat Naik Firebase & URL Luar) -->
                 <div class="editorial-card p-6 space-y-4">
                     <div class="flex items-center justify-between border-b theme-border pb-3">
                         <div class="flex items-center gap-2.5">
                             <span class="w-9 h-9 rounded-xl theme-bg-soft border flex items-center justify-center">🎵</span>
-                            <h2 class="font-editorial text-xl font-semibold theme-text-primary">Lagu Latar (Pixabay)</h2>
+                            <h2 class="font-editorial text-xl font-semibold theme-text-primary">Lagu Latar Majlis</h2>
                         </div>
                         <span id="bgm-status-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full theme-bg-muted border theme-text-secondary">
                             Dihentikan
@@ -1415,18 +1344,61 @@
                     </div>
 
                     <div class="space-y-3">
-                        <div>
-                            <label class="block text-xs font-medium theme-text-secondary mb-1">Pilih Lagu Santai Majlis (Pixabay)</label>
-                            <select id="bgm-preset-select" onchange="onBgmPresetChange()" class="ed-input w-full px-3 py-2 text-xs font-medium">
-                                <option value="https://cdn.pixabay.com/download/audio/2021/11/23/audio_64b2dd1bce.mp3">Just Relax (Akustik Santai) - Lesfm</option>
-                                <option value="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3">Lofi Study (Tenang &amp; Hangat) - FASSounds</option>
-                                <option value="https://cdn.pixabay.com/download/audio/2022/02/07/audio_d1718ab41b.mp3">Acoustic Motivation (Ceria Majlis) - Coma-Media</option>
-                                <option value="custom">Pautan MP3 Pixabay Tersuai...</option>
-                            </select>
-                        </div>
+                        <!-- Checkbox Lagu Latar Lalai -->
+                        <label class="flex items-start gap-2.5 p-3 rounded-xl theme-bg-muted border theme-border cursor-pointer select-none">
+                            <input type="checkbox" id="bgm-use-default" checked onchange="toggleBgmDefault(this.checked)" class="ed-checkbox mt-0.5">
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold theme-text-primary">Gunakan lagu latar lalai</p>
+                                <p class="text-[11px] theme-text-muted">Just Relax (Akustik Santai) — Nyah tanda untuk muat naik lagu ke Firebase atau guna URL luar.</p>
+                            </div>
+                        </label>
 
-                        <div id="bgm-custom-url-wrap" class="hidden">
-                            <input type="url" id="bgm-custom-url" oninput="markAdminDirty()" placeholder="https://cdn.pixabay.com/download/audio/..." class="ed-input w-full px-3 py-2 text-xs">
+                        <!-- Pilihan Sumber Tersuai (Muat Naik Firebase & URL Luar) -->
+                        <div id="bgm-custom-sources-wrap" class="space-y-3 transition-opacity duration-200 opacity-50 pointer-events-none">
+                            <!-- Muat Naik Lagu ke Firebase -->
+                            <div class="p-3 rounded-xl border theme-border bg-white/70 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div>
+                                        <p class="text-xs font-semibold theme-text-primary">Muat Naik Lagu ke Firebase</p>
+                                        <p class="text-[10px] theme-text-muted">Format MP3 / M4A / OGG (maks 15 MB)</p>
+                                    </div>
+                                    <span id="bgm-upload-active-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Aktif</span>
+                                </div>
+
+                                <input type="file" id="bgm-upload-input" accept="audio/*" class="hidden" onchange="handleBgmFileUpload(event)">
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" id="btn-upload-bgm" onclick="document.getElementById('bgm-upload-input').click()" class="ed-btn ed-btn-soft px-3 py-2 text-xs flex items-center gap-1.5">
+                                        <span>📤</span> Muat Naik Lagu
+                                    </button>
+                                    <button type="button" id="btn-use-uploaded-bgm" onclick="useUploadedBgm()" class="hidden ed-btn ed-btn-outline px-3 py-2 text-xs">
+                                        ✓ Guna Lagu Ini
+                                    </button>
+                                    <button type="button" id="btn-delete-uploaded-bgm" onclick="confirmDeleteUploadedBgm()" class="hidden ed-btn bg-rose-50 text-rose-600 border-rose-200 px-3 py-2 text-xs">
+                                        🗑️ Padam
+                                    </button>
+                                </div>
+
+                                <div id="bgm-uploaded-info" class="hidden flex items-center gap-2 text-[11px] theme-text-secondary theme-bg-muted border theme-border rounded-lg px-2.5 py-1.5">
+                                    <span>🎶</span>
+                                    <span id="bgm-uploaded-name" class="truncate font-medium flex-1">tiada fail</span>
+                                </div>
+                            </div>
+
+                            <!-- Pilihan Preset / Pautan URL Luar -->
+                            <div class="space-y-2">
+                                <label class="block text-xs font-medium theme-text-secondary">Atau Pilih Preset / Pautan URL Luar (MP3)</label>
+                                <select id="bgm-preset-select" onchange="onBgmPresetChange()" class="ed-input w-full px-3 py-2 text-xs font-medium">
+                                    <option value="https://cdn.pixabay.com/download/audio/2021/11/23/audio_64b2dd1bce.mp3">Just Relax (Akustik Santai) - Lesfm</option>
+                                    <option value="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3">Lofi Study (Tenang &amp; Hangat) - FASSounds</option>
+                                    <option value="https://cdn.pixabay.com/download/audio/2022/02/07/audio_d1718ab41b.mp3">Acoustic Motivation (Ceria Majlis) - Coma-Media</option>
+                                    <option value="custom">Pautan MP3 URL Luar Tersuai...</option>
+                                </select>
+
+                                <div id="bgm-custom-url-wrap" class="hidden">
+                                    <input type="url" id="bgm-custom-url" oninput="onCustomBgmUrlInput()" placeholder="https://cdn.pixabay.com/download/audio/..." class="ed-input w-full px-3 py-2 text-xs">
+                                </div>
+                            </div>
                         </div>
 
                         <div class="flex flex-wrap gap-2">
@@ -1497,7 +1469,7 @@
     <footer class="mt-8 border-t theme-border py-4 px-4 text-center text-xs font-medium theme-text-secondary" style="background: var(--header-bg);">
         <div class="w-full max-w-screen-2xl mx-auto flex flex-wrap items-center justify-center gap-2">
             <span id="footer-custom-text" class="hidden"></span>
-            <span id="app-version-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background-color: var(--accent-dark);">v4.11</span>
+            <span id="app-version-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-white" style="background-color: var(--accent-dark);">v4.16</span>
         </div>
     </footer>
 
@@ -1516,16 +1488,18 @@
             measurementId: "G-WTT89EL4TC"
         };
 
-        let app, analytics, db, auth, fsMod = null;
+        let app, analytics, db, auth, storage, fsMod = null, storageMod = null;
         let useFirebase = false;
 
         // ==========================================
         // DATA & KEADAAN (STATE) APLIKASI
         // ==========================================
-        const APP_VERSION = 'v4.11';
+        const APP_VERSION = 'v4.16';
         const DEFAULT_APP_TITLE = "Bingkai Majlis";
         const DEFAULT_EVENT_NAME = "Walimatulurus Ali & Siti";
         const DEFAULT_BGM_URL = "https://cdn.pixabay.com/download/audio/2021/11/23/audio_64b2dd1bce.mp3";
+        const bgmBlobCache = new Map();
+
         // 60 Emoji Positif Berkaitan Majlis / Event / Kenduri
         const EVENT_EMOJIS = [
             '😊', '😄', '😁', '🥰', '😍', '🤩', '🥳', '🤗', '🥹', '😘',
@@ -1535,6 +1509,7 @@
             '🌿', '🍀', '💍', '💎', '👑', '👰', '🤵', '💑', '👨‍👩‍👧‍👦', '🕌',
             '🎂', '🍰', '🧁', '🥂', '🍽️', '📸', '🎶', '🎵', '🕊️', '🌈'
         ];
+
         const DEFAULT_PHOTOS = [
             {
                 id: 'demo-1',
@@ -1634,8 +1609,13 @@
             photoMeta: {},
             lightboxPhotoId: null,
             bgmUrl: DEFAULT_BGM_URL,
+            bgmUseDefault: true,
+            bgmSourceType: 'preset',
+            bgmUploadedUrl: '',
+            bgmUploadedName: '',
             bgmVolume: 0.5,
             bgmPreviewTimer: null,
+            bgmFadeTimer: null,
             bgmPlaying: false,
             customQrUrl: '',
             adminDirty: false,
@@ -1708,6 +1688,11 @@
         window.closeAdminLightbox = closeAdminLightbox;
         window.prevLightboxPhoto = prevLightboxPhoto;
         window.nextLightboxPhoto = nextLightboxPhoto;
+        window.toggleBgmDefault = toggleBgmDefault;
+        window.handleBgmFileUpload = handleBgmFileUpload;
+        window.useUploadedBgm = useUploadedBgm;
+        window.confirmDeleteUploadedBgm = confirmDeleteUploadedBgm;
+        window.onCustomBgmUrlInput = onCustomBgmUrlInput;
         window.onBgmPresetChange = onBgmPresetChange;
         window.playBgm = playBgm;
         window.stopBgm = stopBgm;
@@ -1767,7 +1752,7 @@
         }
 
         async function handleHeroCoverUpload(event) {
-            const file = event.target.files[0];
+            const file = event.target.files?.[0];
             if (!file) return;
             showToast('Memproses foto utama... ⏳', '#4B6043');
             try {
@@ -1827,14 +1812,16 @@
         // ==========================================
         async function initFirebase() {
             try {
-                const [appModule, analyticsModule, authModule, firestoreModule] = await Promise.all([
+                const [appModule, analyticsModule, authModule, firestoreModule, storageModule] = await Promise.all([
                     import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
                     import("https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js"),
                     import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
-                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js")
                 ]);
 
                 fsMod = firestoreModule;
+                storageMod = storageModule;
                 app = appModule.initializeApp(firebaseConfig);
                 try {
                     analytics = analyticsModule.getAnalytics(app);
@@ -1843,6 +1830,11 @@
                 }
                 db = fsMod.getFirestore(app);
                 auth = authModule.getAuth(app);
+                try {
+                    storage = storageMod.getStorage(app);
+                } catch (e) {
+                    console.warn("Firebase Storage tidak aktif:", e.message);
+                }
 
                 try {
                     await authModule.signInAnonymously(auth);
@@ -1870,13 +1862,32 @@
                             state.adminPassword = data.adminPassword;
                             updateAdminPasswordUI();
                         }
+                        if (typeof data.bgmUploadedUrl === 'string') {
+                            state.bgmUploadedUrl = data.bgmUploadedUrl;
+                        }
+                        if (typeof data.bgmUploadedName === 'string') {
+                            state.bgmUploadedName = data.bgmUploadedName;
+                        }
+                        if (data.bgmSourceType === 'upload' || data.bgmSourceType === 'preset') {
+                            state.bgmSourceType = data.bgmSourceType;
+                        }
+                        if (typeof data.bgmUseDefault === 'boolean') {
+                            state.bgmUseDefault = data.bgmUseDefault;
+                        } else {
+                            state.bgmUseDefault = (!data.bgmUrl || data.bgmUrl === DEFAULT_BGM_URL) && !data.bgmUploadedUrl;
+                        }
                         if (data.bgmUrl) {
                             state.bgmUrl = data.bgmUrl;
-                            syncBgmUI();
                         }
                         if (typeof data.bgmVolume === 'number') {
                             state.bgmVolume = data.bgmVolume;
-                            syncBgmUI();
+                        }
+                        syncBgmUI();
+                        if (state.bgmUrl && state.bgmUrl.startsWith('firestore-audio://')) {
+                            resolveBgmPlayableUrl(state.bgmUrl).catch(() => {});
+                        }
+                        if (state.bgmUploadedUrl && state.bgmUploadedUrl.startsWith('firestore-audio://')) {
+                            resolveBgmPlayableUrl(state.bgmUploadedUrl).catch(() => {});
                         }
                         if (typeof data.customQrUrl === 'string') {
                             state.customQrUrl = data.customQrUrl;
@@ -2112,6 +2123,10 @@
                 customQrUrl: state.customQrUrl,
                 adminPassword: state.adminPassword,
                 bgmUrl: state.bgmUrl,
+                bgmUseDefault: state.bgmUseDefault,
+                bgmSourceType: state.bgmSourceType,
+                bgmUploadedUrl: state.bgmUploadedUrl,
+                bgmUploadedName: state.bgmUploadedName,
                 bgmVolume: state.bgmVolume,
                 allowedFilters: [...state.allowedFilters],
                 allowedFrames: [...state.allowedFrames]
@@ -2129,6 +2144,10 @@
             state.customQrUrl = snap.customQrUrl;
             state.adminPassword = snap.adminPassword;
             state.bgmUrl = snap.bgmUrl;
+            state.bgmUseDefault = typeof snap.bgmUseDefault === 'boolean' ? snap.bgmUseDefault : true;
+            state.bgmSourceType = snap.bgmSourceType || 'preset';
+            state.bgmUploadedUrl = snap.bgmUploadedUrl || '';
+            state.bgmUploadedName = snap.bgmUploadedName || '';
             state.bgmVolume = snap.bgmVolume;
             state.allowedFilters = [...(snap.allowedFilters || ALL_FILTER_KEYS)];
             state.allowedFrames = [...(snap.allowedFrames || ALL_FRAME_KEYS)];
@@ -2209,6 +2228,10 @@
                 customQrUrl: state.customQrUrl || '',
                 adminPassword: state.adminPassword || '',
                 bgmUrl: state.bgmUrl,
+                bgmUseDefault: Boolean(state.bgmUseDefault),
+                bgmSourceType: state.bgmSourceType || 'preset',
+                bgmUploadedUrl: state.bgmUploadedUrl || '',
+                bgmUploadedName: state.bgmUploadedName || '',
                 bgmVolume: state.bgmVolume,
                 allowedFilters: [...state.allowedFilters],
                 allowedFrames: [...state.allowedFrames]
@@ -2655,9 +2678,7 @@
                 state.photoPanY = 0;
                 state.selectedPhotoFilter = 'original';
 
-                const zoomSlider = document.getElementById('photo-zoom-slider');
                 const zoomLabel = document.getElementById('photo-zoom-label');
-                if (zoomSlider) zoomSlider.value = '1';
                 if (zoomLabel) zoomLabel.innerText = '100%';
 
                 const quickName = (document.getElementById('guest-quick-name')?.value || '').trim();
@@ -2679,6 +2700,7 @@
             };
             img.src = dataUrl;
         }
+
         function updateFramePaletteVisibility() {
             const paletteSection = document.getElementById('frame-palette-section');
             if (!paletteSection) return;
@@ -2696,6 +2718,8 @@
             } catch (err) {
                 console.error('Gagal memproses gambar:', err);
                 showToast('Gagal memproses gambar.', '#E11D48');
+            } finally {
+                event.target.value = '';
             }
         }
 
@@ -2956,7 +2980,7 @@
                 ctx.strokeRect(44, 44, W - 88, 660);
 
                 ctx.fillStyle = theme.text;
-                ctx.font = '600 32px "Cormorant Garamond", Georgia, serif';
+                ctx.font = '600 32px "Cormorant Garamond", Georgia, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", serif';
                 drawClippedText(ctx, eventTitle, W / 2, 756, W - 100, 'center');
 
                 ctx.fillStyle = theme.sub;
@@ -3095,6 +3119,9 @@
                 showToast('Gambar berjaya dikongsi! ✨', '#4B6043');
             }
 
+            // Cue autoplay lagu latar secara lembut sejurus gambar dikongsi
+            cueBgmAfterShare();
+
             document.getElementById('guest-caption-input').value = '';
             cancelPreview();
             switchMode('gallery');
@@ -3144,7 +3171,7 @@
         }
 
         // ==========================================
-        // LOGIK MOD LAYAR TV (MOZEK 10s + TINDIHAN VIGNETTE FLIP KERTAS 6s × 2 + SKRIN PENUH)
+        // LOGIK MOD LAYAR TV (MOZEK 10s + TINDIHAN VIGNETTE 2 GAMBAR SERENTAK 6s + SKRIN PENUH)
         // ==========================================
         let isPseudoFullscreen = false;
         const MOSAIC_DURATION_MS = 10000;
@@ -3624,6 +3651,7 @@
 
         function renderAdminGallery() {
             const container = document.getElementById('admin-gallery-grid');
+            if (!container) return;
             updateSelectionToolbar();
 
             if (state.photos.length === 0) {
@@ -3725,8 +3753,15 @@
         }
 
         // ==========================================
-        // KAWALAN LAGU LATAR PIXABAY & INDIKATOR SPEAKER
+        // KAWALAN LAGU LATAR & INDIKATOR SPEAKER
         // ==========================================
+        function clearBgmFade() {
+            if (state.bgmFadeTimer) {
+                clearInterval(state.bgmFadeTimer);
+                state.bgmFadeTimer = null;
+            }
+        }
+
         function updateSpeakerIndicator(isPlaying) {
             state.bgmPlaying = isPlaying;
             const btn = document.getElementById('bgm-speaker-btn');
@@ -3769,46 +3804,367 @@
         }
 
         function syncBgmUI() {
+            const defaultChk = document.getElementById('bgm-use-default');
+            const customSourcesWrap = document.getElementById('bgm-custom-sources-wrap');
             const select = document.getElementById('bgm-preset-select');
             const customWrap = document.getElementById('bgm-custom-url-wrap');
             const customInput = document.getElementById('bgm-custom-url');
             const volInput = document.getElementById('bgm-volume');
+            const uploadedInfo = document.getElementById('bgm-uploaded-info');
+            const uploadedNameEl = document.getElementById('bgm-uploaded-name');
+            const activeBadge = document.getElementById('bgm-upload-active-badge');
+            const useBtn = document.getElementById('btn-use-uploaded-bgm');
+            const delBtn = document.getElementById('btn-delete-uploaded-bgm');
 
-            const presetValues = Array.from(select.options).map(o => o.value);
-            if (presetValues.includes(state.bgmUrl)) {
-                select.value = state.bgmUrl;
-                customWrap.classList.add('hidden');
-            } else {
-                select.value = 'custom';
-                customWrap.classList.remove('hidden');
-                customInput.value = state.bgmUrl;
+            if (defaultChk) defaultChk.checked = Boolean(state.bgmUseDefault);
+            if (customSourcesWrap) {
+                customSourcesWrap.classList.toggle('opacity-50', Boolean(state.bgmUseDefault));
+                customSourcesWrap.classList.toggle('pointer-events-none', Boolean(state.bgmUseDefault));
             }
-            volInput.value = state.bgmVolume;
-            document.getElementById('bgm-audio').volume = state.bgmVolume;
+
+            const hasUploaded = Boolean(state.bgmUploadedUrl);
+            const isUploadActive = !state.bgmUseDefault && state.bgmSourceType === 'upload' && hasUploaded;
+
+            if (uploadedInfo) uploadedInfo.classList.toggle('hidden', !hasUploaded);
+            if (uploadedNameEl) uploadedNameEl.innerText = state.bgmUploadedName || 'Lagu Dimuat Naik';
+            if (activeBadge) activeBadge.classList.toggle('hidden', !isUploadActive);
+            if (useBtn) useBtn.classList.toggle('hidden', !hasUploaded || isUploadActive);
+            if (delBtn) delBtn.classList.toggle('hidden', !hasUploaded);
+
+            if (select && customWrap && customInput) {
+                const presetValues = Array.from(select.options).map(o => o.value);
+                if (state.bgmSourceType === 'upload' && hasUploaded) {
+                    customWrap.classList.add('hidden');
+                } else if (presetValues.includes(state.bgmUrl)) {
+                    select.value = state.bgmUrl;
+                    customWrap.classList.add('hidden');
+                } else {
+                    select.value = 'custom';
+                    customWrap.classList.remove('hidden');
+                    customInput.value = state.bgmUrl || '';
+                }
+            }
+
+            if (volInput) volInput.value = state.bgmVolume;
+            const audioEl = document.getElementById('bgm-audio');
+            if (audioEl && !state.bgmFadeTimer) audioEl.volume = state.bgmVolume;
+        }
+
+        function toggleBgmDefault(useDefault) {
+            state.bgmUseDefault = Boolean(useDefault);
+            if (state.bgmUseDefault) {
+                state.bgmUrl = DEFAULT_BGM_URL;
+            } else if (state.bgmSourceType === 'upload' && state.bgmUploadedUrl) {
+                state.bgmUrl = state.bgmUploadedUrl;
+            } else {
+                state.bgmUrl = getSelectedBgmUrl() || DEFAULT_BGM_URL;
+            }
+            syncBgmUI();
+            markAdminDirty();
+        }
+
+        function parseFirestoreAudioUri(uri) {
+            if (!uri || !uri.startsWith('firestore-audio://')) return null;
+            const raw = uri.slice('firestore-audio://'.length);
+            const [trackId, queryStr = ''] = raw.split('?');
+            const params = new URLSearchParams(queryStr);
+            return {
+                trackId,
+                chunks: parseInt(params.get('chunks') || '0', 10),
+                mime: params.get('mime') || 'audio/mpeg'
+            };
+        }
+
+        async function uploadAudioToFirestoreChunks(file, onProgress) {
+            const dataUrl = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+
+            const commaIdx = dataUrl.indexOf(',');
+            const base64Data = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+            const CHUNK_SIZE = 640000;
+            const chunks = [];
+            for (let i = 0; i < base64Data.length; i += CHUNK_SIZE) {
+                chunks.push(base64Data.slice(i, i + CHUNK_SIZE));
+            }
+
+            const trackId = `bgm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            const mime = file.type || 'audio/mpeg';
+            let completed = 0;
+            const BATCH_SIZE = 4;
+
+            for (let i = 0; i < chunks.length; i += BATCH_SIZE) {
+                const batch = chunks.slice(i, i + BATCH_SIZE);
+                await Promise.all(batch.map((chunkStr, offset) => {
+                    const idx = i + offset;
+                    const chunkRef = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'bgm_chunks', `${trackId}_${idx}`);
+                    return fsMod.setDoc(chunkRef, {
+                        trackId,
+                        index: idx,
+                        total: chunks.length,
+                        mime,
+                        chunk: chunkStr,
+                        createdAt: Date.now()
+                    });
+                }));
+                completed += batch.length;
+                if (typeof onProgress === 'function') {
+                    onProgress(Math.min(100, Math.round((completed / chunks.length) * 100)));
+                }
+            }
+
+            const uri = `firestore-audio://${trackId}?chunks=${chunks.length}&mime=${encodeURIComponent(mime)}`;
+            bgmBlobCache.set(uri, URL.createObjectURL(file));
+            return uri;
+        }
+
+        async function resolveBgmPlayableUrl(url) {
+            if (!url) return DEFAULT_BGM_URL;
+            if (!url.startsWith('firestore-audio://')) return url;
+            if (bgmBlobCache.has(url)) return bgmBlobCache.get(url);
+
+            if (!useFirebase || !fsMod || !db) {
+                throw new Error('Sambungan pangkalan data belum sedia untuk memuatkan audio.');
+            }
+
+            const meta = parseFirestoreAudioUri(url);
+            if (!meta || !meta.trackId || meta.chunks <= 0) {
+                throw new Error('Rujukan lagu muat naik tidak sah.');
+            }
+
+            const snaps = await Promise.all(
+                Array.from({ length: meta.chunks }, (_, idx) => {
+                    const chunkRef = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'bgm_chunks', `${meta.trackId}_${idx}`);
+                    return fsMod.getDoc(chunkRef);
+                })
+            );
+
+            const byteParts = snaps.map((snap, idx) => {
+                if (!snap.exists()) {
+                    throw new Error(`Sebahagian data lagu (${idx + 1}/${meta.chunks}) tidak ditemui.`);
+                }
+                const b64 = snap.data().chunk || '';
+                const bin = atob(b64);
+                const arr = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) {
+                    arr[i] = bin.charCodeAt(i);
+                }
+                return arr;
+            });
+
+            const blob = new Blob(byteParts, { type: meta.mime });
+            const objectUrl = URL.createObjectURL(blob);
+            bgmBlobCache.set(url, objectUrl);
+            return objectUrl;
+        }
+
+        async function handleBgmFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('audio/')) {
+                showToast('Sila pilih fail audio yang sah (MP3, M4A, OGG).', '#E11D48');
+                event.target.value = '';
+                return;
+            }
+            if (file.size > 15 * 1024 * 1024) {
+                showToast('Saiz fail audio terlalu besar (maksimum 15 MB).', '#E11D48');
+                event.target.value = '';
+                return;
+            }
+
+            const uploadBtn = document.getElementById('btn-upload-bgm');
+            if (uploadBtn) {
+                uploadBtn.disabled = true;
+                uploadBtn.innerHTML = '<span>⏳</span> Memuat naik...';
+            }
+
+            try {
+                let uploadedUrl = '';
+                if (useFirebase && fsMod && db) {
+                    let storedInBucket = false;
+                    if (storage && storageMod) {
+                        try {
+                            const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, '_');
+                            const fileRef = storageMod.ref(storage, `artifacts/${appId}/public/audio/${Date.now()}_${safeName}`);
+                            const uploadTask = (async () => {
+                                const snapshot = await storageMod.uploadBytes(fileRef, file, { contentType: file.type });
+                                return await storageMod.getDownloadURL(snapshot.ref);
+                            })();
+                            const timeoutTask = new Promise((_, reject) =>
+                                setTimeout(() => reject(new Error('Storage timeout')), 4500)
+                            );
+                            uploadedUrl = await Promise.race([uploadTask, timeoutTask]);
+                            storedInBucket = true;
+                        } catch (storageErr) {
+                            console.warn('Firebase Storage tidak aktif/disekat, beralih ke storan pecahan Firestore:', storageErr.message);
+                        }
+                    }
+
+                    if (!storedInBucket) {
+                        uploadedUrl = await uploadAudioToFirestoreChunks(file, (pct) => {
+                            if (uploadBtn) {
+                                uploadBtn.innerHTML = `<span>⏳</span> Memuat naik (${pct}%)...`;
+                            }
+                        });
+                    }
+                } else {
+                    uploadedUrl = URL.createObjectURL(file);
+                }
+
+                state.bgmUploadedUrl = uploadedUrl;
+                state.bgmUploadedName = file.name;
+                state.bgmUseDefault = false;
+                state.bgmSourceType = 'upload';
+                state.bgmUrl = uploadedUrl;
+                syncBgmUI();
+                markAdminDirty();
+                showToast('Lagu berjaya dimuat naik — tekan Simpan Semua Tetapan! 🎵', '#4B6043');
+            } catch (err) {
+                console.error('Ralat muat naik lagu:', err);
+                showToast(err.message || 'Gagal memuat naik lagu.', '#E11D48');
+            } finally {
+                if (uploadBtn) {
+                    uploadBtn.disabled = false;
+                    uploadBtn.innerHTML = '<span>📤</span> Muat Naik Lagu';
+                }
+                event.target.value = '';
+            }
+        }
+
+        function useUploadedBgm() {
+            if (!state.bgmUploadedUrl) return;
+            state.bgmUseDefault = false;
+            state.bgmSourceType = 'upload';
+            state.bgmUrl = state.bgmUploadedUrl;
+            syncBgmUI();
+            markAdminDirty();
+            showToast('Lagu muat naik dipilih — tekan Simpan Semua Tetapan.', '#4B6043');
+        }
+
+        function confirmDeleteUploadedBgm() {
+            if (!state.bgmUploadedUrl) return;
+            openConfirmModal(
+                'Padam Lagu Muat Naik',
+                `Padam lagu "${state.bgmUploadedName || 'Lagu Dimuat Naik'}" dan kembali kepada lagu latar lalai?`,
+                () => {
+                    stopBgm();
+                    state.bgmUploadedUrl = '';
+                    state.bgmUploadedName = '';
+                    if (state.bgmSourceType === 'upload') {
+                        state.bgmSourceType = 'preset';
+                        state.bgmUseDefault = true;
+                        state.bgmUrl = DEFAULT_BGM_URL;
+                    }
+                    syncBgmUI();
+                    markAdminDirty();
+                    showToast('Lagu muat naik ditanda untuk dipadam — tekan Simpan Semua.', '#D97706');
+                }
+            );
+        }
+
+        function onCustomBgmUrlInput() {
+            const customInput = document.getElementById('bgm-custom-url');
+            state.bgmUseDefault = false;
+            state.bgmSourceType = 'preset';
+            state.bgmUrl = (customInput?.value || '').trim();
+            syncBgmUI();
+            markAdminDirty();
         }
 
         function onBgmPresetChange() {
             const select = document.getElementById('bgm-preset-select');
             const customWrap = document.getElementById('bgm-custom-url-wrap');
+            if (!select || !customWrap) return;
+            state.bgmUseDefault = false;
+            state.bgmSourceType = 'preset';
             if (select.value === 'custom') {
                 customWrap.classList.remove('hidden');
+                state.bgmUrl = (document.getElementById('bgm-custom-url')?.value || '').trim();
             } else {
                 customWrap.classList.add('hidden');
                 state.bgmUrl = select.value;
             }
+            syncBgmUI();
             markAdminDirty();
         }
 
         function getSelectedBgmUrl() {
-            const select = document.getElementById('bgm-preset-select');
-            if (select.value === 'custom') {
-                return document.getElementById('bgm-custom-url').value.trim();
+            if (state.bgmUseDefault) {
+                return DEFAULT_BGM_URL;
             }
-            return select.value;
+            if (state.bgmSourceType === 'upload' && state.bgmUploadedUrl) {
+                return state.bgmUploadedUrl;
+            }
+            const select = document.getElementById('bgm-preset-select');
+            if (!select) return state.bgmUrl || DEFAULT_BGM_URL;
+            if (select.value === 'custom') {
+                return (document.getElementById('bgm-custom-url')?.value || '').trim() || DEFAULT_BGM_URL;
+            }
+            return select.value || DEFAULT_BGM_URL;
         }
 
-        function playBgm(isPreview = false) {
-            const url = getSelectedBgmUrl() || state.bgmUrl || DEFAULT_BGM_URL;
+        // Autoplay lagu latar secara lembut (fade-in) sejurus gambar dikongsi oleh pengguna
+        async function cueBgmAfterShare() {
+            const audio = document.getElementById('bgm-audio');
+            if (!audio || (state.bgmPlaying && !audio.paused)) return;
+
+            const rawUrl = getSelectedBgmUrl() || state.bgmUrl || DEFAULT_BGM_URL;
+            let playableUrl = rawUrl;
+            if (rawUrl.startsWith('firestore-audio://')) {
+                try {
+                    playableUrl = await resolveBgmPlayableUrl(rawUrl);
+                } catch (err) {
+                    console.warn('Cue audio selepas kongsi gagal memuatkan lagu:', err.message);
+                    return;
+                }
+            }
+
+            if (state.bgmPreviewTimer) {
+                clearTimeout(state.bgmPreviewTimer);
+                state.bgmPreviewTimer = null;
+            }
+            clearBgmFade();
+
+            if (audio.src !== playableUrl) {
+                audio.src = playableUrl;
+            }
+
+            const targetVol = Math.max(0.05, Math.min(1, Number(state.bgmVolume) || 0.5));
+            audio.loop = true;
+            audio.volume = 0.04;
+
+            try {
+                await audio.play();
+                const badge = document.getElementById('bgm-status-badge');
+                if (badge) {
+                    badge.innerText = 'Dimainkan';
+                    badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+                }
+                updateSpeakerIndicator(true);
+
+                // Naikkan kelantangan perlahan-lahan (fade-in 1.4 saat)
+                const steps = 14;
+                let step = 0;
+                state.bgmFadeTimer = setInterval(() => {
+                    step += 1;
+                    const nextVol = 0.04 + ((targetVol - 0.04) * (step / steps));
+                    audio.volume = Math.min(targetVol, Math.max(0, nextVol));
+                    if (step >= steps) {
+                        clearBgmFade();
+                        audio.volume = targetVol;
+                    }
+                }, 100);
+            } catch (err) {
+                console.warn('Autoplay cue disekat oleh pelayar:', err.message);
+            }
+        }
+
+        async function playBgm(isPreview = false) {
+            const rawUrl = getSelectedBgmUrl() || state.bgmUrl || DEFAULT_BGM_URL;
             const audio = document.getElementById('bgm-audio');
             const badge = document.getElementById('bgm-status-badge');
 
@@ -3816,17 +4172,39 @@
                 clearTimeout(state.bgmPreviewTimer);
                 state.bgmPreviewTimer = null;
             }
+            clearBgmFade();
 
-            if (audio.src !== url) {
-                audio.src = url;
+            let playableUrl = rawUrl;
+            if (rawUrl.startsWith('firestore-audio://')) {
+                if (bgmBlobCache.has(rawUrl)) {
+                    playableUrl = bgmBlobCache.get(rawUrl);
+                } else {
+                    try {
+                        if (badge) badge.innerText = 'Memuatkan...';
+                        showToast('Memuatkan fail lagu dari awan... ⏳', '#4B6043');
+                        playableUrl = await resolveBgmPlayableUrl(rawUrl);
+                    } catch (loadErr) {
+                        console.error('Gagal memuatkan lagu dari Firestore:', loadErr);
+                        updateSpeakerIndicator(false);
+                        if (badge) badge.innerText = 'Ralat Lagu';
+                        showToast(loadErr.message || 'Gagal memuatkan lagu.', '#E11D48');
+                        return;
+                    }
+                }
+            }
+
+            if (audio.src !== playableUrl) {
+                audio.src = playableUrl;
             }
             audio.volume = state.bgmVolume;
             audio.loop = !isPreview;
             if (isPreview) audio.currentTime = 0;
 
             audio.play().then(() => {
-                badge.innerText = isPreview ? 'Previu (15s)...' : 'Dimainkan';
-                badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+                if (badge) {
+                    badge.innerText = isPreview ? 'Previu (15s)...' : 'Dimainkan';
+                    badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+                }
                 updateSpeakerIndicator(true);
                 showToast(isPreview ? 'Previu lagu latar (15 saat)... 🎧' : 'Lagu latar dimainkan! 🎵', '#4B6043');
 
@@ -3850,14 +4228,18 @@
                 clearTimeout(state.bgmPreviewTimer);
                 state.bgmPreviewTimer = null;
             }
+            clearBgmFade();
             audio.pause();
             audio.currentTime = 0;
-            badge.innerText = 'Dihentikan';
-            badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full theme-bg-muted border theme-text-secondary';
+            if (badge) {
+                badge.innerText = 'Dihentikan';
+                badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full theme-bg-muted border theme-text-secondary';
+            }
             updateSpeakerIndicator(false);
         }
 
         function setBgmVolume(val) {
+            clearBgmFade();
             state.bgmVolume = parseFloat(val);
             document.getElementById('bgm-audio').volume = state.bgmVolume;
             markAdminDirty();
@@ -3881,9 +4263,7 @@
             if (state.customQrUrl) {
                 screenEl.innerHTML = `<img src="${state.customQrUrl}" alt="Kod QR Majlis" class="w-full h-full object-contain rounded">`;
                 adminEl.innerHTML = `<img src="${state.customQrUrl}" alt="Kod QR Tersuai" class="w-[128px] h-[128px] object-contain rounded">`;
-                if (badgeEl) {
-                    badgeEl.innerText = 'Tersuai';
-                }
+                if (badgeEl) badgeEl.innerText = 'Tersuai';
                 if (delBtn) delBtn.classList.remove('hidden');
             } else if (typeof QRCode !== 'undefined') {
                 new QRCode(screenEl, {
@@ -3900,15 +4280,13 @@
                     colorDark: "#2D332B",
                     colorLight: "#FFFFFF"
                 });
-                if (badgeEl) {
-                    badgeEl.innerText = 'Auto';
-                }
+                if (badgeEl) badgeEl.innerText = 'Auto';
                 if (delBtn) delBtn.classList.add('hidden');
             }
         }
 
         async function handleCustomQrUpload(event) {
-            const file = event.target.files[0];
+            const file = event.target.files?.[0];
             if (!file) return;
 
             showToast('Memproses imej Kod QR... ⏳', '#4B6043');
@@ -3963,10 +4341,6 @@
 
         // ==========================================
         // INISIALISASI APLIKASI
-        // ==========================================
-        // INISIALISASI APLIKASI (SELAMAT UNTUK ES MODULE)
-        // ==========================================
-        // INISIALISASI APLIKASI (TERUS BERJALAN TANPA MENUNGGU WINDOW.ONLOAD)
         // ==========================================
         function initApp() {
             startSplashLoader();
